@@ -861,7 +861,7 @@ def build_workloads() -> list[Workload]:
             {
                 "bjq": ["bjq", "-c", ".", "data.json"],
                 "jq": ["jq", "-c", ".", "data.json"],
-                "jq-system": ["jq-system", "-c", ".", "data.json"],
+                "jq-system": ["/usr/bin/jq", "-c", ".", "data.json"],
                 "gojq": ["gojq", "-c", ".", "data.json"],
                 "jaq": ["jaq", "-c", ".", "data.json"],
             },
@@ -885,7 +885,7 @@ def build_workloads() -> list[Workload]:
                     "data.json",
                 ],
                 "jq-system": [
-                    "jq-system",
+                    "/usr/bin/jq",
                     "-c",
                     ".[] | select(.active and .score >= 500) | {id: .id, name: .name, score: .score}",
                     "data.json",
@@ -923,7 +923,7 @@ def build_workloads() -> list[Workload]:
                     "data.json",
                 ],
                 "jq-system": [
-                    "jq-system",
+                    "/usr/bin/jq",
                     "-c",
                     "group_by(.category) | map({category: .[0].category, count: length, total: (map(.score) | add)})",
                     "data.json",
@@ -961,7 +961,7 @@ def build_workloads() -> list[Workload]:
                     "events.ndjson",
                 ],
                 "jq-system": [
-                    "jq-system",
+                    "/usr/bin/jq",
                     "-c",
                     "select(.active and .score >= 500) | [.id, .category, .score]",
                     "events.ndjson",

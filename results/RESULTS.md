@@ -244,7 +244,7 @@ Reference output: `bjq`
 |---|---|---:|---:|---:|---:|---|
 | bjq | `bjq -c . data.json` | 26.17 ms | 25.57 ms | 0.31 ms | baseline | ok |
 | jq (Homebrew) | `jq -c . data.json` | 510.18 ms | 503.68 ms | 7.16 ms | 19.49× slower | ok |
-| jq (system) | `jq-system -c . data.json` | 513.34 ms | 503.90 ms | 10.47 ms | 19.61× slower | ok |
+| jq (system) | `/usr/bin/jq -c . data.json` | 513.34 ms | 503.90 ms | 10.47 ms | 19.61× slower | ok |
 | gojq | `gojq -c . data.json` | 239.91 ms | 237.39 ms | 2.65 ms | 9.17× slower | ok |
 | jaq | `jaq -c . data.json` | 177.94 ms | 173.56 ms | 2.79 ms | 6.80× slower | ok |
 
@@ -258,7 +258,7 @@ Reference output: `bjq`
 |---|---|---:|---:|---:|---:|---|
 | bjq | `bjq -c '.[] \| select(.active and .score >= 500) \| {id: .id, name: .name, score: .score}' data.json` | 36.97 ms | 36.80 ms | 0.24 ms | baseline | ok |
 | jq (Homebrew) | `jq -c '.[] \| select(.active and .score >= 500) \| {id: .id, name: .name, score: .score}' data.json` | 230.56 ms | 220.53 ms | 5.55 ms | 6.23× slower | ok |
-| jq (system) | `jq-system -c '.[] \| select(.active and .score >= 500) \| {id: .id, name: .name, score: .score}' data.json` | 220.55 ms | 219.96 ms | 1.63 ms | 5.97× slower | ok |
+| jq (system) | `/usr/bin/jq -c '.[] \| select(.active and .score >= 500) \| {id: .id, name: .name, score: .score}' data.json` | 220.55 ms | 219.96 ms | 1.63 ms | 5.97× slower | ok |
 | gojq | `gojq -c '.[] \| select(.active and .score >= 500) \| {id: .id, name: .name, score: .score}' data.json` | 239.94 ms | 237.45 ms | 2.20 ms | 6.49× slower | ok |
 | jaq | `jaq -c '.[] \| select(.active and .score >= 500) \| {id: .id, name: .name, score: .score}' data.json` | 191.65 ms | 190.91 ms | 0.72 ms | 5.18× slower | ok |
 
@@ -272,7 +272,7 @@ Reference output: `bjq`
 |---|---|---:|---:|---:|---:|---|
 | bjq | `bjq -c 'group_by(.category) \| map({category: .[0].category, count: length, total: (map(.score) \| add)})' data.json` | 140.94 ms | 137.02 ms | 2.09 ms | baseline | ok |
 | jq (Homebrew) | `jq -c 'group_by(.category) \| map({category: .[0].category, count: length, total: (map(.score) \| add)})' data.json` | 377.41 ms | 374.83 ms | 1.33 ms | 2.68× slower | ok |
-| jq (system) | `jq-system -c 'group_by(.category) \| map({category: .[0].category, count: length, total: (map(.score) \| add)})' data.json` | 333.42 ms | 332.72 ms | 1.03 ms | 2.37× slower | ok |
+| jq (system) | `/usr/bin/jq -c 'group_by(.category) \| map({category: .[0].category, count: length, total: (map(.score) \| add)})' data.json` | 333.42 ms | 332.72 ms | 1.03 ms | 2.37× slower | ok |
 | gojq | `gojq -c 'group_by(.category) \| map({category: .[0].category, count: length, total: (map(.score) \| add)})' data.json` | 285.88 ms | 285.16 ms | 1.17 ms | 2.03× slower | ok |
 | jaq | `jaq -c 'group_by(.category) \| map({category: .[0].category, count: length, total: (map(.score) \| add)})' data.json` | 209.37 ms | 206.48 ms | 2.63 ms | 1.49× slower | ok |
 
@@ -286,7 +286,7 @@ Reference output: `bjq`
 |---|---|---:|---:|---:|---:|---|
 | bjq | `bjq -c 'select(.active and .score >= 500) \| [.id, .category, .score]' events.ndjson` | 46.76 ms | 46.07 ms | 0.34 ms | baseline | ok |
 | jq (Homebrew) | `jq -c 'select(.active and .score >= 500) \| [.id, .category, .score]' events.ndjson` | 157.37 ms | 155.56 ms | 1.72 ms | 3.37× slower | ok |
-| jq (system) | `jq-system -c 'select(.active and .score >= 500) \| [.id, .category, .score]' events.ndjson` | 150.92 ms | 147.98 ms | 2.18 ms | 3.23× slower | ok |
+| jq (system) | `/usr/bin/jq -c 'select(.active and .score >= 500) \| [.id, .category, .score]' events.ndjson` | 150.92 ms | 147.98 ms | 2.18 ms | 3.23× slower | ok |
 | gojq | `gojq -c 'select(.active and .score >= 500) \| [.id, .category, .score]' events.ndjson` | 217.84 ms | 217.17 ms | 1.42 ms | 4.66× slower | ok |
 | jaq | `jaq -c 'select(.active and .score >= 500) \| [.id, .category, .score]' events.ndjson` | 142.14 ms | 141.60 ms | 0.36 ms | 3.04× slower | ok |
 
