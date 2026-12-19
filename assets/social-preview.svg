@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">Blood CLI tool benchmarks</title>
+  <desc id="desc">Five drop-in Unix utilities written in Blood, tested for correctness and timed against Unix staples. A Blood tool posted the fastest median wall time on 15 of 20 workloads.</desc>
+
+  <defs>
+    <radialGradient id="blush" cx="0.06" cy="0" r="0.9">
+      <stop offset="0" stop-color="#f7ded9"/>
+      <stop offset="0.48" stop-color="#f5f3ef" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#f5f3ef" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shade" cx="1" cy="1" r="0.72">
+      <stop offset="0" stop-color="#e9e2d8" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#f5f3ef" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.35" fill="#bdb2a4"/>
+    </pattern>
+    <filter id="card-shadow" x="-25%" y="-25%" width="150%" height="170%">
+      <feDropShadow dx="0" dy="15" stdDeviation="16" flood-color="#3b211b" flood-opacity="0.22"/>
+    </filter>
+    <radialGradient id="card-glow" cx="0.04" cy="0.02" r="0.9">
+      <stop offset="0" stop-color="#4a1a15"/>
+      <stop offset="0.52" stop-color="#241c18"/>
+      <stop offset="1" stop-color="#1c1915"/>
+    </radialGradient>
+    <clipPath id="card-clip">
+      <rect x="764" y="94" width="420" height="452" rx="30"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .eyebrow { font-family: 'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 700; letter-spacing: 2px; fill: #b42318; }
+    .headline { font-family: 'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 76px; font-weight: 900; letter-spacing: -1.8px; fill: #1d1b17; }
+    .lede { font-family: 'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 24.5px; font-weight: 400; fill: #625b51; }
+    .meta { font-family: 'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 500; fill: #6b655b; }
+    .meta strong { font-weight: 700; fill: #1d1b17; }
+    .url { font-family: Menlo, 'SF Mono', Consolas, monospace; font-size: 14px; fill: #6b655b; }
+    .card-kicker { font-family: 'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: 1.6px; fill: #b8afa2; }
+    .card-kicker-dim { fill: #8c8377; }
+    .card-number { font-family: 'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 900; fill: #ff7a6e; letter-spacing: -2.5px; }
+    .card-denom { font-family: 'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 84px; font-weight: 700; fill: #f3efe8; letter-spacing: -1.5px; }
+    .card-copy { font-family: 'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 19px; font-weight: 400; fill: #c7beb2; }
+    .row-label { font-family: Menlo, 'SF Mono', Consolas, monospace; font-size: 17px; font-weight: 700; fill: #f3efe8; }
+    .row-count { font-family: Menlo, 'SF Mono', Consolas, monospace; font-size: 15.5px; fill: #e3dbcf; }
+    .row-count-zero { fill: #8c8377; }
+  </style>
+
+  <!-- Background -->
+  <rect width="1280" height="640" fill="#f5f3ef"/>
+  <rect width="1280" height="640" fill="url(#blush)"/>
+  <rect width="1280" height="640" fill="url(#shade)"/>
+  <rect x="704" y="0" width="576" height="640" fill="url(#dots)" opacity="0.32"/>
+
+  <!-- Blood mark and eyebrow -->
+  <g transform="translate(96 94) scale(0.033203125)">
+    <rect width="1024" height="1024" rx="224" fill="#0e0e0e"/>
+    <g transform="translate(512 488) scale(1.5) translate(-512 -513)">
+      <path d="M 494.75 307.37 A 20.0 20.0 0 0 1 529.25 307.37 L 648.24 509.99 A 158.0 158.0 0 1 1 375.76 509.99 Z" fill="#dc1f3a"/>
+    </g>
+  </g>
+  <text x="142" y="118" class="eyebrow">BLOOD LANGUAGE BENCHMARK</text>
+
+  <!-- Headline -->
+  <text x="94" y="228" class="headline">Blood CLI</text>
+  <text x="94" y="318" class="headline">tool benchmarks</text>
+  <text x="96" y="380" class="lede">Five drop-in Unix utilities written in Blood,</text>
+  <text x="96" y="414" class="lede">tested for correctness and timed against Unix staples.</text>
+
+  <!-- Meta strip -->
+  <line x1="96" y1="452" x2="732" y2="452" stroke="#d9d1c6" stroke-width="1.5"/>
+  <text x="96" y="496" class="meta"><tspan class="meta strong" font-size="27">25</tspan> tools<tspan dx="34" class="meta strong" font-size="27">5</tspan> suites<tspan dx="34" class="meta strong" font-size="27">20</tspan> workloads</text>
+  <text x="96" y="538" class="url">shadowfile.inode.link/cli-tool-benchmarks</text>
+
+  <!-- Scorecard -->
+  <rect x="764" y="94" width="420" height="452" rx="30" fill="#1c1915" filter="url(#card-shadow)"/>
+  <g clip-path="url(#card-clip)">
+    <rect x="764" y="94" width="420" height="452" fill="url(#card-glow)"/>
+    <line x1="764" y1="94.75" x2="1184" y2="94.75" stroke="#6a2e27" stroke-width="1.5" opacity="0.8"/>
+  </g>
+  <rect x="764.75" y="94.75" width="418.5" height="450.5" rx="29.25" fill="none" stroke="#3a332b" stroke-width="1.5"/>
+
+  <text x="798" y="128" class="card-kicker">BLOOD TOOLS VS EQUIVALENTS</text>
+  <text x="1150" y="128" class="card-kicker card-kicker-dim" text-anchor="end">5 SUITES</text>
+
+  <text x="795" y="260" font-size="140" class="card-number">15</text>
+  <text x="992" y="260" class="card-denom">/20</text>
+  <text x="798" y="304" class="card-copy">workloads where a Blood tool posted</text>
+  <text x="798" y="329" class="card-copy">the fastest median wall time</text>
+
+  <line x1="798" y1="356" x2="1150" y2="356" stroke="#3a332b" stroke-width="1.5"/>
+
+  <!-- bgrep: 0/4 -->
+  <text x="798" y="392" class="row-label">bgrep</text>
+  <g fill="#3a342d">
+    <rect x="902" y="381" width="26" height="10" rx="5"/>
+    <rect x="934" y="381" width="26" height="10" rx="5"/>
+    <rect x="966" y="381" width="26" height="10" rx="5"/>
+    <rect x="998" y="381" width="26" height="10" rx="5"/>
+  </g>
+  <text x="1150" y="392" class="row-count row-count-zero" text-anchor="end">0/4</text>
+
+  <!-- bfd: 4/5 -->
+  <text x="798" y="423" class="row-label">bfd</text>
+  <g fill="#ff7a6e">
+    <rect x="902" y="412" width="26" height="10" rx="5"/>
+    <rect x="934" y="412" width="26" height="10" rx="5"/>
+    <rect x="966" y="412" width="26" height="10" rx="5"/>
+    <rect x="998" y="412" width="26" height="10" rx="5"/>
+  </g>
+  <rect x="1030" y="412" width="26" height="10" rx="5" fill="#3a342d"/>
+  <text x="1150" y="423" class="row-count" text-anchor="end">4/5</text>
+
+  <!-- bdu: 3/3 -->
+  <text x="798" y="454" class="row-label">bdu</text>
+  <g fill="#ff7a6e">
+    <rect x="902" y="443" width="26" height="10" rx="5"/>
+    <rect x="934" y="443" width="26" height="10" rx="5"/>
+    <rect x="966" y="443" width="26" height="10" rx="5"/>
+  </g>
+  <text x="1150" y="454" class="row-count" text-anchor="end">3/3</text>
+
+  <!-- bjq: 4/4 -->
+  <text x="798" y="485" class="row-label">bjq</text>
+  <g fill="#ff7a6e">
+    <rect x="902" y="474" width="26" height="10" rx="5"/>
+    <rect x="934" y="474" width="26" height="10" rx="5"/>
+    <rect x="966" y="474" width="26" height="10" rx="5"/>
+    <rect x="998" y="474" width="26" height="10" rx="5"/>
+  </g>
+  <text x="1150" y="485" class="row-count" text-anchor="end">4/4</text>
+
+  <!-- bawk: 4/4 -->
+  <text x="798" y="516" class="row-label">bawk</text>
+  <g fill="#ff7a6e">
+    <rect x="902" y="505" width="26" height="10" rx="5"/>
+    <rect x="934" y="505" width="26" height="10" rx="5"/>
+    <rect x="966" y="505" width="26" height="10" rx="5"/>
+    <rect x="998" y="505" width="26" height="10" rx="5"/>
+  </g>
+  <text x="1150" y="516" class="row-count" text-anchor="end">4/4</text>
+</svg>
