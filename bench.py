@@ -25,6 +25,9 @@ ROOT = Path(__file__).resolve().parent
 CORPUS_VERSION = "v2"
 DEFAULT_CORPUS_DIR = ROOT / ".bench-corpus"
 DEFAULT_OUT_DIR = ROOT / "results"
+README_PATH = ROOT / "README.md"
+README_RESULTS_BEGIN = "<!-- BEGIN GENERATED:results -->"
+README_RESULTS_END = "<!-- END GENERATED:results -->"
 COMMAND_TIMEOUT = 180
 
 # ---------------------------------------------------------------------------
@@ -1464,6 +1467,331 @@ def print_workload_console(result: dict) -> None:
         )
 
 
+NUMBER_WORDS = {
+    1: "one",
+    2: "two",
+    3: "three",
+    4: "four",
+    5: "five",
+    6: "six",
+    7: "seven",
+    8: "eight",
+    9: "nine",
+    10: "ten",
+}
+
+TOOL_DISPLAY = {
+    "grep": "BSD `grep`",
+    "find": "BSD `find`",
+    "du": "BSD `du`",
+    "awk": "BSD `awk`",
+}
+
+
+def _display_tool(key: str) -> str:
+    return TOOL_DISPLAY.get(key, f"`{key}`")
+
+
+def _num_word(n: int) -> str:
+    return NUMBER_WORDS.get(n, str(n))
+
+
+def _suite_results(results: list[dict], suite: str) -> list[dict]:
+    return [result for result in results if result["suite"] == suite]
+
+
+def _speedup_range(
+    results: list[dict],
+    suite: str,
+    competitor_keys: set[str],
+    *,
+    fastest_only: bool = False,
+    exclude_workloads: tuple[str, ...] = (),
+):
+    values: list[float] = []
+    for result in results:
+        if result["suite"] != suite or result["workload"] in exclude_workloads:
+            continue
+        blood = result["tools"][0]["median_ms"]
+        if blood is None or blood <= 0:
+            continue
+        competitors = [
+            entry
+            for entry in result["tools"][1:]
+            if entry["key"] in competitor_keys and entry["median_ms"] is not None
+        ]
+        if not competitors:
+            continue
+        if fastest_only:
+            competitors = [min(competitors, key=lambda entry: entry["median_ms"])]
+        values.extend(entry["median_ms"] / blood for entry in competitors)
+    if not values:
+        return None
+    return min(values), max(values)
+
+
+def _fmt_range(bounds) -> str:
+    if bounds is None:
+        return "n/a"
+    lo, hi = bounds
+    return f"{lo:.2f}–{hi:.2f}×"
+
+
+def _time_range(values: list[float]) -> str:
+    lo, hi = min(values), max(values)
+    if lo == hi:
+        return f"{lo:.2f} ms"
+    return f"{lo:.2f}–{hi:.2f} ms"
+
+
+def _fastest_phrase(results: list[dict], suite: str, noun: str) -> str:
+    items = _suite_results(results, suite)
+    if not items:
+        return ""
+    blood_key = items[0]["tools"][0]["key"]
+    wins = 0
+    for result in items:
+        entries = result["tools"]
+        blood = entries[0]["median_ms"]
+        others = [
+            entry["median_ms"]
+            for entry in entries[1:]
+            if entry["median_ms"] is not None
+        ]
+        if blood is not None and (not others or blood <= min(others)):
+            wins += 1
+    if wins == len(items):
+        return f"`{blood_key}` — fastest in all {len(items)} {noun} workloads; "
+    return f"`{blood_key}` — fastest in {wins}/{len(items)} {noun} workloads; "
+
+
+def _loss_sentence(results: list[dict]) -> str:
+    losses: dict[str, list[tuple[dict, dict, dict]]] = {}
+    for result in results:
+        entries = result["tools"]
+        blood = entries[0]
+        if blood["median_ms"] is None:
+            continue
+        for entry in entries[1:]:
+            if (
+                entry["median_ms"] is not None
+                and entry["median_ms"] < blood["median_ms"]
+            ):
+                losses.setdefault(entry["key"], []).append((result, blood, entry))
+    if not losses:
+        return ""
+
+    def describe(items: list[tuple[dict, dict, dict]]) -> str:
+        first_result, first_blood, _ = items[0]
+        suite = first_result["suite"]
+        suite_total = len(_suite_results(results, suite))
+        if len(items) == suite_total:
+            scope = f"all {_num_word(suite_total)} {suite} workloads"
+        else:
+            scope = f"{len(items)} of {suite_total} {suite} workloads"
+        other_times = [entry["median_ms"] for _, _, entry in items]
+        blood_times = [blood["median_ms"] for _, blood, _ in items]
+        speeds = [blood["median_ms"] / entry["median_ms"] for _, blood, entry in items]
+        speed_range = (
+            f"{min(speeds):.2f}× faster"
+            if min(speeds) == max(speeds)
+            else f"{min(speeds):.2f}–{max(speeds):.2f}× faster"
+        )
+        return (
+            f"{_display_tool(first_blood['key'])} on {scope} "
+            f"({_time_range(other_times)} vs {_time_range(blood_times)}, {speed_range})"
+        )
+
+    if len(losses) == 1:
+        key, items = next(iter(losses.items()))
+        return f" The sole exception was {_display_tool(key)}, which beat {describe(items)}."
+    parts = [
+        f"{_display_tool(key)} beat {describe(items)}" for key, items in losses.items()
+    ]
+    return " Exceptions: " + "; ".join(parts) + "."
+
+
+def render_readme_results(meta: dict, results: list[dict]) -> str:
+    suites = meta.get("tools", {})
+    tool_count = sum(len(tools) for tools in suites.values())
+    suite_count = len(suites)
+    equivalent_count = sum(max(0, len(tools) - 1) for tools in suites.values())
+    total = len(results)
+    passed = sum(1 for result in results if result["status"] == "ok")
+
+    blood_fastest = 0
+    beaters: set[str] = set()
+    for result in results:
+        entries = result["tools"]
+        blood = entries[0]["median_ms"]
+        others = [
+            entry["median_ms"]
+            for entry in entries[1:]
+            if entry["median_ms"] is not None
+        ]
+        if blood is not None and (not others or blood <= min(others)):
+            blood_fastest += 1
+        if blood is not None:
+            for entry in entries[1:]:
+                if entry["median_ms"] is not None and entry["median_ms"] < blood:
+                    beaters.add(entry["key"])
+
+    beaten = max(0, equivalent_count - len(beaters))
+    first = (
+        f"All {passed} workloads passed correctness ({tool_count} tools across "
+        f"{suite_count} suites). A Blood-written tool was fastest in {blood_fastest}/{total}"
+    )
+    if beaters:
+        first += (
+            f", and the Blood tools beat {beaten} of {equivalent_count} established "
+            "equivalents across Rust, Go, C/C++, Perl, and BSD implementations."
+        )
+    else:
+        first += " and beat every established equivalent tested."
+    first += _loss_sentence(results)
+
+    lines = [first, ""]
+
+    grep_items = _suite_results(results, "grep")
+    if grep_items:
+        blood_key = grep_items[0]["tools"][0]["key"]
+        competitor_keys = {
+            entry["key"] for result in grep_items for entry in result["tools"][1:]
+        } - {"ugrep"}
+        next_keys: list[str] = []
+        for result in grep_items:
+            competitors = [
+                entry
+                for entry in result["tools"][1:]
+                if entry["key"] in competitor_keys and entry["median_ms"] is not None
+            ]
+            if competitors:
+                key = min(competitors, key=lambda entry: entry["median_ms"])["key"]
+                if key not in next_keys:
+                    next_keys.append(key)
+        next_range = _speedup_range(results, "grep", competitor_keys, fastest_only=True)
+        line = (
+            f"- {_display_tool(blood_key)} — after `ugrep`, still "
+            f"{_fmt_range(next_range)} faster than the next-fastest equivalent "
+            f"({' or '.join(_display_tool(key) for key in next_keys)}) and ahead of "
+            f"the remaining equivalents across the {_num_word(len(grep_items))} workloads"
+        )
+        bsd_ratios = []
+        for result in grep_items:
+            blood_ms = result["tools"][0]["median_ms"]
+            for entry in result["tools"][1:]:
+                if (
+                    entry["key"] == "grep"
+                    and entry["median_ms"] is not None
+                    and blood_ms
+                ):
+                    bsd_ratios.append(
+                        (entry["median_ms"] / blood_ms, result["workload"])
+                    )
+        if bsd_ratios:
+            ratio, workload = max(bsd_ratios, key=lambda item: item[0])
+            line += f" (up to {ratio:.2f}× faster than BSD `grep` on `{workload}`)"
+        lines.append(line + ".")
+
+    find_items = _suite_results(results, "find")
+    if find_items:
+        blood_key = find_items[0]["tools"][0]["key"]
+        competitor_keys = {
+            entry["key"] for result in find_items for entry in result["tools"][1:]
+        }
+        full_tree_exclude = ("max_depth_2",)
+        fastest_range = _speedup_range(
+            results,
+            "find",
+            competitor_keys,
+            fastest_only=True,
+            exclude_workloads=full_tree_exclude,
+        )
+        bsd_find_range = _speedup_range(
+            results, "find", {"find"}, exclude_workloads=full_tree_exclude
+        )
+        line = (
+            f"- {_fastest_phrase(results, 'find', 'find')}"
+            f"{_fmt_range(fastest_range)} faster than the fastest equivalent on the "
+            f"{_num_word(len(find_items) - 1)} full-tree walks and "
+            f"{_fmt_range(bsd_find_range)} faster than BSD `find` there"
+        )
+        depth = next(
+            (result for result in find_items if result["workload"] == "max_depth_2"),
+            None,
+        )
+        if depth:
+            medians = {entry["key"]: entry["median_ms"] for entry in depth["tools"]}
+            if all(
+                medians.get(key) is not None
+                for key in (blood_key, "find", "gfind", "fd")
+            ):
+                line += (
+                    f"; `max_depth_2` is {medians[blood_key]:.2f} ms vs "
+                    f"{medians['find']:.2f} ms (BSD `find`), with `gfind` at "
+                    f"{medians['gfind']:.2f} ms and `fd` at {medians['fd']:.2f} ms"
+                )
+        lines.append(line + ".")
+
+    du_items = _suite_results(results, "du")
+    if du_items:
+        dust_range = _speedup_range(results, "du", {"dust"})
+        other_range = _speedup_range(results, "du", {"du", "gdu"})
+        lines.append(
+            f"- {_fastest_phrase(results, 'du', 'du')}"
+            f"{_fmt_range(dust_range)} faster than `dust` and "
+            f"{_fmt_range(other_range)} faster than BSD `du`/GNU `gdu`."
+        )
+
+    jq_items = _suite_results(results, "jq")
+    if jq_items:
+        jq_keys = {
+            entry["key"]
+            for result in jq_items
+            for entry in result["tools"][1:]
+            if entry["key"].startswith("jq")
+        }
+        jaq_range = _speedup_range(results, "jq", {"jaq"})
+        gojq_range = _speedup_range(results, "jq", {"gojq"})
+        jq_range = _speedup_range(results, "jq", jq_keys)
+        lines.append(
+            f"- {_fastest_phrase(results, 'jq', 'jq')}"
+            f"{_fmt_range(jaq_range)} faster than `jaq`, "
+            f"{_fmt_range(gojq_range)} vs `gojq`, and "
+            f"{_fmt_range(jq_range)} vs the two `jq` builds."
+        )
+
+    awk_items = _suite_results(results, "awk")
+    if awk_items:
+        mawk_range = _speedup_range(results, "awk", {"mawk"})
+        gawk_range = _speedup_range(results, "awk", {"gawk"})
+        awk_range = _speedup_range(results, "awk", {"awk"})
+        lines.append(
+            f"- {_fastest_phrase(results, 'awk', 'awk')}"
+            f"{_fmt_range(mawk_range)} faster than `mawk`, "
+            f"{_fmt_range(gawk_range)} vs `gawk`, and "
+            f"{_fmt_range(awk_range)} vs BSD `awk`."
+        )
+
+    return "\n".join(lines) + "\n"
+
+
+def update_readme_results(meta: dict, results: list[dict]) -> bool:
+    text = README_PATH.read_text(encoding="utf-8")
+    begin = text.find(README_RESULTS_BEGIN)
+    end = text.find(README_RESULTS_END)
+    if begin == -1 or end == -1 or end < begin:
+        raise ValueError(f"README markers not found in {README_PATH}")
+    block = render_readme_results(meta, results).rstrip()
+    updated = (
+        text[: begin + len(README_RESULTS_BEGIN)] + "\n" + block + "\n" + text[end:]
+    )
+    if updated == text:
+        return False
+    README_PATH.write_text(updated, encoding="utf-8")
+    return True
+
+
 def render_markdown(meta: dict, results: list[dict]) -> str:
     lines: list[str] = []
     lines.append("# Blood CLI tool benchmark results")
@@ -1726,6 +2054,16 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
         return 1
+
+    if selected_suites == suites and out_dir == DEFAULT_OUT_DIR.resolve():
+        try:
+            changed = update_readme_results(meta, results)
+        except ValueError as exc:
+            print(f"README not updated: {exc}", file=sys.stderr)
+        else:
+            state = "Updated" if changed else "Unchanged"
+            print(f"{state} {README_PATH}")
+
     return 0
 
 

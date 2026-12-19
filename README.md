@@ -53,13 +53,15 @@ Latest run: [`results/RESULTS.md`](results/RESULTS.md).
 
 ## Latest results
 
-All 20 workloads passed correctness (25 tools across 5 suites). A Blood-written tool was fastest in 16/20, and the five Blood tools beat almost every established equivalent tested — including Rust’s `rg`, `fd`, `dust`, and `jaq`, Go’s `gojq`, and C/C++ `gawk`, `mawk`, `gdu`, and the BSD tools. The exception was C++ `ugrep`, which beat `bgrep` on all four grep workloads (4.80–5.53 ms vs 32.23–33.44 ms, 5.98–6.97× faster), so `bgrep` ranked 2/8 in each.
+<!-- BEGIN GENERATED:results -->
+All 20 workloads passed correctness (25 tools across 5 suites). A Blood-written tool was fastest in 16/20, and the Blood tools beat 19 of 20 established equivalents across Rust, Go, C/C++, Perl, and BSD implementations. The sole exception was `ugrep`, which beat `bgrep` on all four grep workloads (4.80–5.53 ms vs 32.23–33.44 ms, 5.98–6.97× faster).
 
-- `bgrep` — after `ugrep`, still 1.21–1.75× faster than the next-fastest equivalent (`rg` or `ag`) and ahead of `ggrep`, `pcre2grep`, `ack`, and BSD `grep` across the four workloads (up to 31.15× faster than BSD `grep` on `icase_files`).
-- `bfd` — fastest in all 5 find workloads; 1.28–1.46× faster than the fastest equivalent on the four full-tree walks and 2.48–3.09× faster than BSD `find` there; `max_depth_2` is 3.21 ms vs 3.58 ms (BSD `find`), with `gfind` at 4.07 ms and `fd` at 7.19 ms.
-- `bdu` — fastest in all 3 du workloads; 2.39–2.45× faster than `dust` and 5.79–6.31× faster than BSD `du`/GNU `gdu`.
+- `bgrep` — after `ugrep`, still 1.21–1.75× faster than the next-fastest equivalent (`rg` or `ag`) and ahead of the remaining equivalents across the four workloads (up to 31.14× faster than BSD `grep` on `icase_files`).
+- `bfd` — fastest in all 5 find workloads; 1.28–1.35× faster than the fastest equivalent on the four full-tree walks and 2.48–3.09× faster than BSD `find` there; `max_depth_2` is 3.21 ms vs 3.58 ms (BSD `find`), with `gfind` at 4.07 ms and `fd` at 7.19 ms.
+- `bdu` — fastest in all 3 du workloads; 2.39–2.45× faster than `dust` and 5.80–6.31× faster than BSD `du`/GNU `gdu`.
 - `bjq` — fastest in all 4 jq workloads; 1.49–6.80× faster than `jaq`, 2.03–9.17× vs `gojq`, and 2.37–19.61× vs the two `jq` builds.
 - `bawk` — fastest in all 4 awk workloads; 1.82–3.27× faster than `mawk`, 2.70–5.74× vs `gawk`, and 10.22–19.07× vs BSD `awk`.
+<!-- END GENERATED:results -->
 
 ## Corpus
 
