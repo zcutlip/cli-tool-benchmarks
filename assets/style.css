@@ -329,6 +329,10 @@ main {
   vertical-align: middle;
 }
 
+.summary-table tbody tr.suite-start td {
+  border-top: 2px solid color-mix(in srgb, var(--muted) 35%, transparent);
+}
+
 .summary-table tbody tr:last-child td {
   border-bottom: 0;
 }

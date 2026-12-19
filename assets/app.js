@@ -431,6 +431,15 @@ function applyFilter() {
     const show = suite === "all" || node.dataset.suite === suite;
     node.classList.toggle("is-hidden", !show);
   });
+  const rows = [...document.querySelectorAll(".summary-row")];
+  let previousVisible = null;
+  for (const row of rows) {
+    if (row.classList.contains("is-hidden")) continue;
+    const startsSuite =
+      previousVisible !== null && previousVisible.dataset.suite !== row.dataset.suite;
+    row.classList.toggle("suite-start", startsSuite);
+    previousVisible = row;
+  }
   const count = state.data.results.filter((result) => suite === "all" || result.suite === suite).length;
   document.getElementById("overview-hint").textContent =
     suite === "all"
