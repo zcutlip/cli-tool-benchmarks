@@ -2,6 +2,8 @@
 
 [Blood](https://blood-lang.org) is a new systems programming language from Anomaly (the people behind OpenCode). To show what it can do, they built five drop-in Unix utilities in it — `bgrep` (grep), `bfd` (find), `bdu` (du), `bjq` (jq), and `bawk` (awk). This project benchmarks those tools against the established equivalents they replace; it is not a pitch for Blood.
 
+Live report: https://shadowfile.inode.link/cli-tool-benchmarks/
+
 The latest run is recorded in [`results/RESULTS.md`](results/RESULTS.md), and `index.html` is a static report viewer that loads [`results/results.json`](results/results.json).
 
 | Tool written in Blood | Equivalents compared | Suite |
