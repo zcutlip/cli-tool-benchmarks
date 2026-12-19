@@ -115,6 +115,17 @@ h1 span {
   font-size: 16px;
 }
 
+.context {
+  margin: 10px 0 0;
+  max-width: 72ch;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.context a {
+  color: var(--blood);
+}
+
 .hero-links {
   display: flex;
   gap: 8px;

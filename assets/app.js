@@ -141,9 +141,6 @@ function renderMeta(meta) {
       h("div", { class: "meta-item" }, h("dt", { text: label }), h("dd", { text: value }))
     )
   );
-  document.getElementById("lede").textContent =
-    `Homebrew blood-tools (${Object.values(BLOOD_KEYS).join(", ")}) compared with the equivalents installed on this machine. ` +
-    `Latest report generated ${fmtDate(meta.timestamp)}.`;
 }
 
 function renderStats(data) {
@@ -170,7 +167,7 @@ function renderStats(data) {
     },
     {
       value: `${bloodFastest} / ${total}`,
-      label: "Workloads won by a Blood tool",
+      label: "Workloads won by a Blood-written tool",
       sub: "fastest median wall time in each workload",
       tone: bloodFastest === total ? "blood" : "",
     },
@@ -283,7 +280,7 @@ function renderWorkloads(data) {
 
     const facts = [
       {
-        label: "Blood tool",
+        label: "Blood-written tool",
         value: `${blood.label} · ${fmtMs(blood.median_ms)}`,
       },
       {
@@ -302,7 +299,7 @@ function renderWorkloads(data) {
             : "—",
       },
       {
-        label: "Blood rank",
+        label: "Rank (Blood-written)",
         value: bloodRank != null ? `${bloodRank} of ${result.tools.length}` : "—",
       },
     ];
