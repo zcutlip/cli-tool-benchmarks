@@ -1,6 +1,6 @@
 {
   "meta": {
-    "timestamp": "2026-12-19T07:05:32+00:00",
+    "timestamp": "2026-12-19T19:05:14+00:00",
     "host": {
       "os": "Darwin 27.3",
       "kernel": "27.3.0",
@@ -199,17 +199,17 @@
           "command": "bgrep -l -F --no-config --no-ignore xylophone_needle text",
           "status": "ok",
           "error": "",
-          "median_ms": 32.9603,
-          "min_ms": 32.3493,
-          "mean_ms": 32.9301,
-          "stdev_ms": 0.3678,
+          "median_ms": 32.1289,
+          "min_ms": 31.4327,
+          "mean_ms": 32.171,
+          "stdev_ms": 0.6278,
           "ratio_vs_blood": null,
           "times_ms": [
-            32.3493,
-            32.958,
-            33.3724,
-            33.0103,
-            32.9603
+            32.6588,
+            32.1289,
+            31.7055,
+            31.4327,
+            32.9293
           ]
         },
         {
@@ -219,17 +219,17 @@
           "command": "rg -l -F --no-config --no-ignore xylophone_needle text",
           "status": "ok",
           "error": "",
-          "median_ms": 40.0005,
-          "min_ms": 39.0525,
-          "mean_ms": 40.2837,
-          "stdev_ms": 1.3049,
-          "ratio_vs_blood": 0.824,
+          "median_ms": 39.224,
+          "min_ms": 37.1927,
+          "mean_ms": 38.5748,
+          "stdev_ms": 1.0111,
+          "ratio_vs_blood": 0.8191,
           "times_ms": [
-            40.0005,
-            40.9967,
-            42.1653,
-            39.0525,
-            39.2037
+            39.3454,
+            37.7934,
+            39.224,
+            37.1927,
+            39.3186
           ]
         },
         {
@@ -239,17 +239,17 @@
           "command": "ag -l -F xylophone_needle text",
           "status": "ok",
           "error": "",
-          "median_ms": 54.03,
-          "min_ms": 53.5971,
-          "mean_ms": 54.0341,
-          "stdev_ms": 0.2897,
-          "ratio_vs_blood": 0.61,
+          "median_ms": 50.0346,
+          "min_ms": 49.8615,
+          "mean_ms": 50.1047,
+          "stdev_ms": 0.2656,
+          "ratio_vs_blood": 0.6421,
           "times_ms": [
-            54.1495,
-            53.999,
-            54.3948,
-            54.03,
-            53.5971
+            50.4445,
+            49.8615,
+            50.0346,
+            50.3175,
+            49.8655
           ]
         },
         {
@@ -259,17 +259,17 @@
           "command": "ggrep -rlF xylophone_needle text",
           "status": "ok",
           "error": "",
-          "median_ms": 94.4398,
-          "min_ms": 92.8345,
-          "mean_ms": 94.4574,
-          "stdev_ms": 1.4048,
-          "ratio_vs_blood": 0.349,
+          "median_ms": 90.7715,
+          "min_ms": 89.2043,
+          "mean_ms": 91.9026,
+          "stdev_ms": 2.6756,
+          "ratio_vs_blood": 0.354,
           "times_ms": [
-            94.4398,
-            92.8345,
-            94.5726,
-            96.6489,
-            93.7914
+            95.1268,
+            90.026,
+            90.7715,
+            89.2043,
+            94.3842
           ]
         },
         {
@@ -279,17 +279,17 @@
           "command": "ugrep -rlF --no-config xylophone_needle text",
           "status": "ok",
           "error": "",
-          "median_ms": 5.2786,
-          "min_ms": 5.205,
-          "mean_ms": 5.3039,
-          "stdev_ms": 0.1094,
-          "ratio_vs_blood": 6.2441,
+          "median_ms": 5.0434,
+          "min_ms": 4.7388,
+          "mean_ms": 5.0102,
+          "stdev_ms": 0.1596,
+          "ratio_vs_blood": 6.3705,
           "times_ms": [
-            5.205,
-            5.2409,
-            5.2786,
-            5.487,
-            5.308
+            5.0434,
+            4.7388,
+            5.072,
+            5.0358,
+            5.1608
           ]
         },
         {
@@ -299,17 +299,17 @@
           "command": "ack --noenv -l -Q xylophone_needle text",
           "status": "ok",
           "error": "",
-          "median_ms": 273.5099,
-          "min_ms": 272.4001,
-          "mean_ms": 274.9129,
-          "stdev_ms": 2.821,
-          "ratio_vs_blood": 0.1205,
+          "median_ms": 243.9054,
+          "min_ms": 242.1684,
+          "mean_ms": 247.1028,
+          "stdev_ms": 5.6754,
+          "ratio_vs_blood": 0.1317,
           "times_ms": [
-            272.8655,
-            272.4001,
-            277.0063,
-            278.7826,
-            273.5099
+            252.6376,
+            242.912,
+            242.1684,
+            243.9054,
+            253.8904
           ]
         },
         {
@@ -319,17 +319,17 @@
           "command": "pcre2grep -rlF xylophone_needle text",
           "status": "ok",
           "error": "",
-          "median_ms": 225.6684,
-          "min_ms": 223.8003,
-          "mean_ms": 225.7495,
-          "stdev_ms": 1.8429,
-          "ratio_vs_blood": 0.1461,
+          "median_ms": 177.286,
+          "min_ms": 175.6901,
+          "mean_ms": 177.16,
+          "stdev_ms": 1.185,
+          "ratio_vs_blood": 0.1812,
           "times_ms": [
-            224.07,
-            227.8012,
-            225.6684,
-            227.4076,
-            223.8003
+            177.307,
+            175.6901,
+            176.5959,
+            177.286,
+            178.9209
           ]
         },
         {
@@ -339,17 +339,17 @@
           "command": "grep -rlF xylophone_needle text",
           "status": "ok",
           "error": "",
-          "median_ms": 235.0104,
-          "min_ms": 232.0845,
-          "mean_ms": 235.4426,
-          "stdev_ms": 2.621,
-          "ratio_vs_blood": 0.1403,
+          "median_ms": 226.1765,
+          "min_ms": 225.4123,
+          "mean_ms": 227.3074,
+          "stdev_ms": 2.5889,
+          "ratio_vs_blood": 0.1421,
           "times_ms": [
-            232.0845,
-            235.0104,
-            239.2507,
-            236.3036,
-            234.5641
+            225.9284,
+            226.1765,
+            227.2368,
+            225.4123,
+            231.7832
           ]
         }
       ]
@@ -369,17 +369,17 @@
           "command": "bgrep -l --no-config --no-ignore '(quux|zorp)[0-9]+' text",
           "status": "ok",
           "error": "",
-          "median_ms": 32.2284,
-          "min_ms": 31.9483,
-          "mean_ms": 32.2428,
-          "stdev_ms": 0.273,
+          "median_ms": 31.2682,
+          "min_ms": 31.1243,
+          "mean_ms": 31.2896,
+          "stdev_ms": 0.1679,
           "ratio_vs_blood": null,
           "times_ms": [
-            32.2727,
-            32.2284,
-            32.0895,
-            31.9483,
-            32.675
+            31.5663,
+            31.1977,
+            31.1243,
+            31.2682,
+            31.2914
           ]
         },
         {
@@ -389,17 +389,17 @@
           "command": "rg -l --no-config --no-ignore '(quux|zorp)[0-9]+' text",
           "status": "ok",
           "error": "",
-          "median_ms": 74.6098,
-          "min_ms": 73.414,
-          "mean_ms": 74.4685,
-          "stdev_ms": 0.6354,
-          "ratio_vs_blood": 0.432,
+          "median_ms": 68.82,
+          "min_ms": 68.0637,
+          "mean_ms": 69.2556,
+          "stdev_ms": 1.3481,
+          "ratio_vs_blood": 0.4543,
           "times_ms": [
-            75.1205,
-            74.4903,
-            74.7081,
-            74.6098,
-            73.414
+            70.1914,
+            71.1089,
+            68.0942,
+            68.0637,
+            68.82
           ]
         },
         {
@@ -409,17 +409,17 @@
           "command": "ag -l '(quux|zorp)[0-9]+' text",
           "status": "ok",
           "error": "",
-          "median_ms": 56.274,
-          "min_ms": 56.2239,
-          "mean_ms": 56.3653,
-          "stdev_ms": 0.1555,
-          "ratio_vs_blood": 0.5727,
+          "median_ms": 53.482,
+          "min_ms": 52.6884,
+          "mean_ms": 53.4843,
+          "stdev_ms": 0.6042,
+          "ratio_vs_blood": 0.5846,
           "times_ms": [
-            56.5046,
-            56.274,
-            56.5615,
-            56.2239,
-            56.2627
+            53.5923,
+            53.2922,
+            52.6884,
+            54.3665,
+            53.482
           ]
         },
         {
@@ -429,17 +429,17 @@
           "command": "ggrep -rlE '(quux|zorp)[0-9]+' text",
           "status": "ok",
           "error": "",
-          "median_ms": 67.1849,
-          "min_ms": 66.4683,
-          "mean_ms": 67.424,
-          "stdev_ms": 0.8587,
-          "ratio_vs_blood": 0.4797,
+          "median_ms": 64.9083,
+          "min_ms": 62.7127,
+          "mean_ms": 65.2233,
+          "stdev_ms": 2.248,
+          "ratio_vs_blood": 0.4817,
           "times_ms": [
-            68.7384,
-            67.1849,
-            66.4683,
-            67.7138,
-            67.0148
+            65.5802,
+            64.1513,
+            64.9083,
+            62.7127,
+            68.7639
           ]
         },
         {
@@ -449,17 +449,17 @@
           "command": "ugrep -rlE --no-config '(quux|zorp)[0-9]+' text",
           "status": "ok",
           "error": "",
-          "median_ms": 5.1402,
-          "min_ms": 4.8444,
-          "mean_ms": 5.1352,
-          "stdev_ms": 0.1862,
-          "ratio_vs_blood": 6.2699,
+          "median_ms": 4.7192,
+          "min_ms": 4.2659,
+          "mean_ms": 4.6719,
+          "stdev_ms": 0.2926,
+          "ratio_vs_blood": 6.6257,
           "times_ms": [
-            5.1402,
-            4.8444,
-            5.1306,
-            5.3576,
-            5.2033
+            4.2659,
+            4.7192,
+            5.0531,
+            4.5387,
+            4.7826
           ]
         },
         {
@@ -469,17 +469,17 @@
           "command": "ack --noenv -l '(quux|zorp)[0-9]+' text",
           "status": "ok",
           "error": "",
-          "median_ms": 236.1704,
-          "min_ms": 234.782,
-          "mean_ms": 235.9265,
-          "stdev_ms": 0.6999,
-          "ratio_vs_blood": 0.1365,
+          "median_ms": 214.7658,
+          "min_ms": 214.0319,
+          "mean_ms": 215.3519,
+          "stdev_ms": 1.6253,
+          "ratio_vs_blood": 0.1456,
           "times_ms": [
-            235.7651,
-            236.4495,
-            234.782,
-            236.1704,
-            236.4655
+            218.0437,
+            215.6396,
+            214.0319,
+            214.7658,
+            214.2785
           ]
         },
         {
@@ -489,17 +489,17 @@
           "command": "pcre2grep -rl '(quux|zorp)[0-9]+' text",
           "status": "ok",
           "error": "",
-          "median_ms": 175.5714,
-          "min_ms": 175.246,
-          "mean_ms": 175.7403,
-          "stdev_ms": 0.4864,
-          "ratio_vs_blood": 0.1836,
+          "median_ms": 131.5895,
+          "min_ms": 131.2025,
+          "mean_ms": 132.0451,
+          "stdev_ms": 0.8722,
+          "ratio_vs_blood": 0.2376,
           "times_ms": [
-            175.246,
-            175.5714,
-            176.2887,
-            175.37,
-            176.2255
+            131.2025,
+            132.9623,
+            131.5895,
+            131.4572,
+            133.014
           ]
         },
         {
@@ -509,17 +509,17 @@
           "command": "grep -rlE '(quux|zorp)[0-9]+' text",
           "status": "ok",
           "error": "",
-          "median_ms": 74.6371,
-          "min_ms": 73.9396,
-          "mean_ms": 74.6497,
-          "stdev_ms": 0.5546,
-          "ratio_vs_blood": 0.4318,
+          "median_ms": 71.9734,
+          "min_ms": 70.7984,
+          "mean_ms": 72.6114,
+          "stdev_ms": 1.7785,
+          "ratio_vs_blood": 0.4344,
           "times_ms": [
-            75.1167,
-            74.2902,
-            75.2651,
-            74.6371,
-            73.9396
+            73.385,
+            70.7984,
+            71.9734,
+            71.5857,
+            75.3147
           ]
         }
       ]
@@ -539,17 +539,17 @@
           "command": "bgrep -l -i -F --no-config --no-ignore XYLOPHONE_NEEDLE text",
           "status": "ok",
           "error": "",
-          "median_ms": 33.0699,
-          "min_ms": 32.759,
-          "mean_ms": 33.0445,
-          "stdev_ms": 0.2126,
+          "median_ms": 32.7263,
+          "min_ms": 32.2687,
+          "mean_ms": 32.719,
+          "stdev_ms": 0.2951,
           "ratio_vs_blood": null,
           "times_ms": [
-            32.914,
-            32.759,
-            33.188,
-            33.0699,
-            33.2915
+            32.2687,
+            32.7263,
+            33.0492,
+            32.8983,
+            32.6524
           ]
         },
         {
@@ -559,17 +559,17 @@
           "command": "rg -l -i -F --no-config --no-ignore XYLOPHONE_NEEDLE text",
           "status": "ok",
           "error": "",
-          "median_ms": 40.694,
-          "min_ms": 40.6499,
-          "mean_ms": 40.9965,
-          "stdev_ms": 0.6258,
-          "ratio_vs_blood": 0.8126,
+          "median_ms": 38.7801,
+          "min_ms": 38.2613,
+          "mean_ms": 38.8378,
+          "stdev_ms": 0.399,
+          "ratio_vs_blood": 0.8439,
           "times_ms": [
-            40.6503,
-            40.694,
-            40.6499,
-            40.886,
-            42.1023
+            39.2643,
+            39.1628,
+            38.7207,
+            38.7801,
+            38.2613
           ]
         },
         {
@@ -579,17 +579,17 @@
           "command": "ag -l -i -F XYLOPHONE_NEEDLE text",
           "status": "ok",
           "error": "",
-          "median_ms": 54.3649,
-          "min_ms": 54.0056,
-          "mean_ms": 54.3771,
-          "stdev_ms": 0.3809,
-          "ratio_vs_blood": 0.6083,
+          "median_ms": 50.036,
+          "min_ms": 49.9037,
+          "mean_ms": 50.0577,
+          "stdev_ms": 0.1096,
+          "ratio_vs_blood": 0.6541,
           "times_ms": [
-            54.0056,
-            54.6368,
-            54.0109,
-            54.3649,
-            54.8675
+            50.0215,
+            50.1704,
+            50.157,
+            49.9037,
+            50.036
           ]
         },
         {
@@ -599,17 +599,17 @@
           "command": "ggrep -r -l -i -F XYLOPHONE_NEEDLE text",
           "status": "ok",
           "error": "",
-          "median_ms": 94.775,
-          "min_ms": 93.7443,
-          "mean_ms": 95.6379,
-          "stdev_ms": 2.7261,
-          "ratio_vs_blood": 0.3489,
+          "median_ms": 93.2057,
+          "min_ms": 90.263,
+          "mean_ms": 92.9489,
+          "stdev_ms": 1.796,
+          "ratio_vs_blood": 0.3511,
           "times_ms": [
-            93.7443,
-            93.9948,
-            95.2862,
-            94.775,
-            100.389
+            92.7125,
+            93.2782,
+            95.2851,
+            90.263,
+            93.2057
           ]
         },
         {
@@ -619,17 +619,17 @@
           "command": "ugrep -r -l -i -F --no-config XYLOPHONE_NEEDLE text",
           "status": "ok",
           "error": "",
-          "median_ms": 5.5313,
-          "min_ms": 5.2386,
-          "mean_ms": 5.604,
-          "stdev_ms": 0.3238,
-          "ratio_vs_blood": 5.9787,
+          "median_ms": 5.3185,
+          "min_ms": 4.8264,
+          "mean_ms": 5.3553,
+          "stdev_ms": 0.4281,
+          "ratio_vs_blood": 6.1533,
           "times_ms": [
-            6.1249,
-            5.6158,
-            5.5313,
-            5.5093,
-            5.2386
+            5.3185,
+            4.8264,
+            5.2516,
+            5.3603,
+            6.0196
           ]
         },
         {
@@ -639,17 +639,17 @@
           "command": "ack --noenv -l -i -Q XYLOPHONE_NEEDLE text",
           "status": "ok",
           "error": "",
-          "median_ms": 222.2377,
-          "min_ms": 221.8224,
-          "mean_ms": 222.3169,
-          "stdev_ms": 0.5251,
-          "ratio_vs_blood": 0.1488,
+          "median_ms": 198.6513,
+          "min_ms": 197.7461,
+          "mean_ms": 200.1429,
+          "stdev_ms": 3.1825,
+          "ratio_vs_blood": 0.1647,
           "times_ms": [
-            222.2377,
-            223.0201,
-            221.8345,
-            221.8224,
-            222.6701
+            197.7461,
+            198.6513,
+            200.4533,
+            198.3233,
+            205.5406
           ]
         },
         {
@@ -659,17 +659,17 @@
           "command": "pcre2grep -r -l -i -F XYLOPHONE_NEEDLE text",
           "status": "ok",
           "error": "",
-          "median_ms": 225.2864,
-          "min_ms": 224.4062,
-          "mean_ms": 227.474,
-          "stdev_ms": 5.6331,
-          "ratio_vs_blood": 0.1468,
+          "median_ms": 180.3824,
+          "min_ms": 178.5896,
+          "mean_ms": 180.706,
+          "stdev_ms": 2.1044,
+          "ratio_vs_blood": 0.1814,
           "times_ms": [
-            225.2864,
-            225.593,
-            224.4062,
-            224.572,
-            237.5125
+            178.5896,
+            178.9451,
+            180.3824,
+            182.0299,
+            183.583
           ]
         },
         {
@@ -679,17 +679,17 @@
           "command": "grep -r -l -i -F XYLOPHONE_NEEDLE text",
           "status": "ok",
           "error": "",
-          "median_ms": 1029.705,
-          "min_ms": 1004.9039,
-          "mean_ms": 1031.5923,
-          "stdev_ms": 25.3388,
-          "ratio_vs_blood": 0.0321,
+          "median_ms": 1011.2496,
+          "min_ms": 1001.237,
+          "mean_ms": 1010.2582,
+          "stdev_ms": 8.5444,
+          "ratio_vs_blood": 0.0324,
           "times_ms": [
-            1008.6753,
-            1004.9039,
-            1029.705,
-            1058.1912,
-            1056.486
+            1001.237,
+            1017.1848,
+            1019.7843,
+            1011.2496,
+            1001.8355
           ]
         }
       ]
@@ -709,17 +709,17 @@
           "command": "bgrep -c --no-config --no-ignore '(quux|zorp)[0-9]+' text",
           "status": "ok",
           "error": "",
-          "median_ms": 33.4427,
-          "min_ms": 33.3268,
-          "mean_ms": 33.5106,
-          "stdev_ms": 0.1991,
+          "median_ms": 32.833,
+          "min_ms": 32.7355,
+          "mean_ms": 33.0563,
+          "stdev_ms": 0.3985,
           "ratio_vs_blood": null,
           "times_ms": [
-            33.3376,
-            33.3268,
-            33.4427,
-            33.7174,
-            33.7285
+            33.3286,
+            32.833,
+            32.7615,
+            32.7355,
+            33.6231
           ]
         },
         {
@@ -729,17 +729,17 @@
           "command": "rg -c --no-config --no-ignore '(quux|zorp)[0-9]+' text",
           "status": "ok",
           "error": "",
-          "median_ms": 75.9346,
-          "min_ms": 75.4504,
-          "mean_ms": 76.286,
-          "stdev_ms": 0.9189,
-          "ratio_vs_blood": 0.4404,
+          "median_ms": 69.9098,
+          "min_ms": 68.1167,
+          "mean_ms": 69.8443,
+          "stdev_ms": 1.3241,
+          "ratio_vs_blood": 0.4696,
           "times_ms": [
-            76.3401,
-            75.4504,
-            75.9346,
-            77.8299,
-            75.8749
+            71.2088,
+            68.964,
+            68.1167,
+            71.0221,
+            69.9098
           ]
         },
         {
@@ -749,17 +749,17 @@
           "command": "ag -c '(quux|zorp)[0-9]+' text",
           "status": "ok",
           "error": "",
-          "median_ms": 57.0318,
-          "min_ms": 56.1923,
-          "mean_ms": 56.9406,
-          "stdev_ms": 0.5604,
-          "ratio_vs_blood": 0.5864,
+          "median_ms": 54.4285,
+          "min_ms": 53.156,
+          "mean_ms": 54.1164,
+          "stdev_ms": 0.7689,
+          "ratio_vs_blood": 0.6032,
           "times_ms": [
-            57.4889,
-            56.5585,
-            56.1923,
-            57.0318,
-            57.4317
+            53.47,
+            54.4285,
+            54.9746,
+            53.156,
+            54.5529
           ]
         },
         {
@@ -769,17 +769,17 @@
           "command": "ggrep -rcE '(quux|zorp)[0-9]+' text",
           "status": "ok",
           "error": "",
-          "median_ms": 67.774,
-          "min_ms": 67.0018,
-          "mean_ms": 67.7419,
-          "stdev_ms": 0.4854,
-          "ratio_vs_blood": 0.4934,
+          "median_ms": 65.8477,
+          "min_ms": 64.4852,
+          "mean_ms": 65.9669,
+          "stdev_ms": 1.1814,
+          "ratio_vs_blood": 0.4986,
           "times_ms": [
-            68.2541,
-            68.0765,
-            67.6029,
-            67.0018,
-            67.774
+            64.4852,
+            67.7232,
+            65.8477,
+            65.5174,
+            66.2611
           ]
         },
         {
@@ -789,17 +789,17 @@
           "command": "ugrep -rcE --no-config '(quux|zorp)[0-9]+' text",
           "status": "ok",
           "error": "",
-          "median_ms": 4.7976,
-          "min_ms": 4.4565,
-          "mean_ms": 4.7475,
-          "stdev_ms": 0.2877,
-          "ratio_vs_blood": 6.9707,
+          "median_ms": 4.7343,
+          "min_ms": 4.4205,
+          "mean_ms": 4.7584,
+          "stdev_ms": 0.2391,
+          "ratio_vs_blood": 6.9351,
           "times_ms": [
-            5.1694,
-            4.7976,
-            4.4998,
-            4.8141,
-            4.4565
+            5.0835,
+            4.8379,
+            4.4205,
+            4.7157,
+            4.7343
           ]
         },
         {
@@ -809,17 +809,17 @@
           "command": "ack --noenv -c '(quux|zorp)[0-9]+' text",
           "status": "ok",
           "error": "",
-          "median_ms": 505.3903,
-          "min_ms": 502.4358,
-          "mean_ms": 508.6117,
-          "stdev_ms": 9.0754,
-          "ratio_vs_blood": 0.0662,
+          "median_ms": 483.3978,
+          "min_ms": 476.1072,
+          "mean_ms": 483.0595,
+          "stdev_ms": 7.7295,
+          "ratio_vs_blood": 0.0679,
           "times_ms": [
-            524.6799,
-            502.4358,
-            504.7765,
-            505.3903,
-            505.7762
+            476.1072,
+            483.3978,
+            476.8039,
+            495.3504,
+            483.6383
           ]
         },
         {
@@ -829,17 +829,17 @@
           "command": "pcre2grep -rc '(quux|zorp)[0-9]+' text",
           "status": "ok",
           "error": "",
-          "median_ms": 230.802,
-          "min_ms": 230.0065,
-          "mean_ms": 230.9139,
-          "stdev_ms": 0.8004,
-          "ratio_vs_blood": 0.1449,
+          "median_ms": 186.3075,
+          "min_ms": 185.6181,
+          "mean_ms": 186.3822,
+          "stdev_ms": 0.8857,
+          "ratio_vs_blood": 0.1762,
           "times_ms": [
-            230.0065,
-            232.1354,
-            230.802,
-            231.1399,
-            230.4856
+            186.3075,
+            186.3307,
+            185.7905,
+            185.6181,
+            187.864
           ]
         },
         {
@@ -849,17 +849,17 @@
           "command": "grep -rcE '(quux|zorp)[0-9]+' text",
           "status": "ok",
           "error": "",
-          "median_ms": 995.8435,
-          "min_ms": 982.5071,
-          "mean_ms": 993.8526,
-          "stdev_ms": 8.377,
-          "ratio_vs_blood": 0.0336,
+          "median_ms": 975.6988,
+          "min_ms": 966.7271,
+          "mean_ms": 976.6128,
+          "stdev_ms": 7.8488,
+          "ratio_vs_blood": 0.0337,
           "times_ms": [
-            982.5071,
-            1004.2263,
-            995.8435,
-            988.8776,
-            997.8083
+            971.9232,
+            975.6988,
+            986.0743,
+            982.6408,
+            966.7271
           ]
         }
       ]
@@ -879,17 +879,17 @@
           "command": "bfd --no-ignore -t f . tree",
           "status": "ok",
           "error": "",
-          "median_ms": 11.1871,
-          "min_ms": 10.603,
-          "mean_ms": 11.0055,
-          "stdev_ms": 0.3355,
+          "median_ms": 11.0542,
+          "min_ms": 10.9943,
+          "mean_ms": 11.1323,
+          "stdev_ms": 0.1721,
           "ratio_vs_blood": null,
           "times_ms": [
-            10.6827,
-            11.2359,
-            10.603,
-            11.3188,
-            11.1871
+            11.4233,
+            11.1491,
+            11.0542,
+            10.9943,
+            11.0407
           ]
         },
         {
@@ -899,17 +899,17 @@
           "command": "fd --no-ignore -t f . tree",
           "status": "ok",
           "error": "",
-          "median_ms": 14.3527,
-          "min_ms": 14.2757,
-          "mean_ms": 14.4226,
-          "stdev_ms": 0.1965,
-          "ratio_vs_blood": 0.7794,
+          "median_ms": 15.4023,
+          "min_ms": 13.6776,
+          "mean_ms": 15.0874,
+          "stdev_ms": 1.1278,
+          "ratio_vs_blood": 0.7177,
           "times_ms": [
-            14.3527,
-            14.4486,
-            14.2844,
-            14.2757,
-            14.7515
+            15.8661,
+            15.4023,
+            16.3282,
+            14.163,
+            13.6776
           ]
         },
         {
@@ -919,17 +919,17 @@
           "command": "gfind tree -type f",
           "status": "ok",
           "error": "",
-          "median_ms": 16.902,
-          "min_ms": 16.3636,
-          "mean_ms": 16.9163,
-          "stdev_ms": 0.5088,
-          "ratio_vs_blood": 0.6619,
+          "median_ms": 16.105,
+          "min_ms": 15.4207,
+          "mean_ms": 16.0342,
+          "stdev_ms": 0.5316,
+          "ratio_vs_blood": 0.6864,
           "times_ms": [
-            17.573,
-            16.902,
-            16.4877,
-            16.3636,
-            17.2552
+            16.2874,
+            16.105,
+            15.6119,
+            16.7459,
+            15.4207
           ]
         },
         {
@@ -939,17 +939,17 @@
           "command": "find tree -type f",
           "status": "ok",
           "error": "",
-          "median_ms": 32.7988,
-          "min_ms": 32.3282,
-          "mean_ms": 32.8564,
-          "stdev_ms": 0.4922,
-          "ratio_vs_blood": 0.3411,
+          "median_ms": 34.608,
+          "min_ms": 34.289,
+          "mean_ms": 34.7101,
+          "stdev_ms": 0.353,
+          "ratio_vs_blood": 0.3194,
           "times_ms": [
-            32.8105,
-            32.7988,
-            32.6796,
-            33.6647,
-            32.3282
+            35.2305,
+            34.608,
+            34.5703,
+            34.8529,
+            34.289
           ]
         }
       ]
@@ -969,17 +969,17 @@
           "command": "bfd --no-ignore -e py . tree",
           "status": "ok",
           "error": "",
-          "median_ms": 10.921,
-          "min_ms": 10.5842,
-          "mean_ms": 10.9757,
-          "stdev_ms": 0.2771,
+          "median_ms": 10.9135,
+          "min_ms": 10.5995,
+          "mean_ms": 10.8415,
+          "stdev_ms": 0.174,
           "ratio_vs_blood": null,
           "times_ms": [
-            11.1426,
-            11.3201,
-            10.921,
-            10.9104,
-            10.5842
+            11.0077,
+            10.5995,
+            10.9652,
+            10.9135,
+            10.7215
           ]
         },
         {
@@ -989,17 +989,17 @@
           "command": "fd --no-ignore -e py -t f . tree",
           "status": "ok",
           "error": "",
-          "median_ms": 14.763,
-          "min_ms": 14.542,
-          "mean_ms": 14.947,
-          "stdev_ms": 0.6088,
-          "ratio_vs_blood": 0.7398,
+          "median_ms": 14.6474,
+          "min_ms": 12.6816,
+          "mean_ms": 14.2636,
+          "stdev_ms": 0.9484,
+          "ratio_vs_blood": 0.7451,
           "times_ms": [
-            14.542,
-            14.763,
-            14.81,
-            16.018,
-            14.602
+            14.157,
+            14.6474,
+            14.7104,
+            15.1218,
+            12.6816
           ]
         },
         {
@@ -1009,17 +1009,17 @@
           "command": "gfind tree -type f -name '*.py'",
           "status": "ok",
           "error": "",
-          "median_ms": 17.602,
-          "min_ms": 16.6917,
-          "mean_ms": 17.4852,
-          "stdev_ms": 0.4517,
-          "ratio_vs_blood": 0.6204,
+          "median_ms": 16.0873,
+          "min_ms": 15.1838,
+          "mean_ms": 15.9304,
+          "stdev_ms": 0.4329,
+          "ratio_vs_blood": 0.6784,
           "times_ms": [
-            17.6015,
-            17.733,
-            16.6917,
-            17.7979,
-            17.602
+            16.2969,
+            16.1069,
+            15.977,
+            16.0873,
+            15.1838
           ]
         },
         {
@@ -1029,17 +1029,17 @@
           "command": "find tree -type f -name '*.py'",
           "status": "ok",
           "error": "",
-          "median_ms": 33.6968,
-          "min_ms": 33.2536,
-          "mean_ms": 33.8957,
-          "stdev_ms": 0.6859,
-          "ratio_vs_blood": 0.3241,
+          "median_ms": 34.9277,
+          "min_ms": 34.4026,
+          "mean_ms": 35.2018,
+          "stdev_ms": 0.7659,
+          "ratio_vs_blood": 0.3125,
           "times_ms": [
-            33.7898,
-            33.6727,
-            33.2536,
-            35.0657,
-            33.6968
+            36.3085,
+            34.7339,
+            34.4026,
+            34.9277,
+            35.6361
           ]
         }
       ]
@@ -1059,17 +1059,17 @@
           "command": "bfd --no-ignore -g 'file_2?.*' -t f tree",
           "status": "ok",
           "error": "",
-          "median_ms": 10.9479,
-          "min_ms": 10.639,
-          "mean_ms": 10.9509,
-          "stdev_ms": 0.2539,
+          "median_ms": 10.8115,
+          "min_ms": 10.4521,
+          "mean_ms": 10.7247,
+          "stdev_ms": 0.1914,
           "ratio_vs_blood": null,
           "times_ms": [
-            10.7705,
-            10.9479,
-            11.1468,
-            11.2504,
-            10.639
+            10.9133,
+            10.844,
+            10.4521,
+            10.8115,
+            10.6024
           ]
         },
         {
@@ -1079,17 +1079,17 @@
           "command": "fd --no-ignore -g 'file_2?.*' -t f tree",
           "status": "ok",
           "error": "",
-          "median_ms": 14.1338,
-          "min_ms": 12.8392,
-          "mean_ms": 13.8396,
-          "stdev_ms": 0.6906,
-          "ratio_vs_blood": 0.7746,
+          "median_ms": 14.0387,
+          "min_ms": 13.9007,
+          "mean_ms": 14.0206,
+          "stdev_ms": 0.1079,
+          "ratio_vs_blood": 0.7701,
           "times_ms": [
-            14.2964,
-            12.8392,
-            14.503,
-            13.4257,
-            14.1338
+            14.0994,
+            14.1448,
+            13.9007,
+            14.0387,
+            13.9195
           ]
         },
         {
@@ -1099,17 +1099,17 @@
           "command": "gfind tree -type f -name 'file_2?.*'",
           "status": "ok",
           "error": "",
-          "median_ms": 17.441,
-          "min_ms": 16.7838,
-          "mean_ms": 17.34,
-          "stdev_ms": 0.3711,
-          "ratio_vs_blood": 0.6277,
+          "median_ms": 16.1943,
+          "min_ms": 15.6833,
+          "mean_ms": 16.1429,
+          "stdev_ms": 0.3453,
+          "ratio_vs_blood": 0.6676,
           "times_ms": [
-            17.164,
-            17.441,
-            16.7838,
-            17.6799,
-            17.6312
+            16.2461,
+            16.1943,
+            15.9745,
+            16.6162,
+            15.6833
           ]
         },
         {
@@ -1119,17 +1119,17 @@
           "command": "find tree -type f -name 'file_2?.*'",
           "status": "ok",
           "error": "",
-          "median_ms": 33.0462,
-          "min_ms": 32.7909,
-          "mean_ms": 33.0168,
-          "stdev_ms": 0.1927,
-          "ratio_vs_blood": 0.3313,
+          "median_ms": 34.2223,
+          "min_ms": 33.4195,
+          "mean_ms": 34.1882,
+          "stdev_ms": 0.5333,
+          "ratio_vs_blood": 0.3159,
           "times_ms": [
-            33.1657,
-            33.0462,
-            32.7909,
-            33.2322,
-            32.8491
+            34.0122,
+            34.2223,
+            34.4201,
+            34.867,
+            33.4195
           ]
         }
       ]
@@ -1149,17 +1149,17 @@
           "command": "bfd --no-ignore -t d . tree",
           "status": "ok",
           "error": "",
-          "median_ms": 11.0791,
-          "min_ms": 10.6093,
-          "mean_ms": 11.0008,
-          "stdev_ms": 0.2535,
+          "median_ms": 10.7047,
+          "min_ms": 10.5126,
+          "mean_ms": 10.8068,
+          "stdev_ms": 0.3247,
           "ratio_vs_blood": null,
           "times_ms": [
-            10.8992,
-            11.2329,
-            11.0791,
-            11.1838,
-            10.6093
+            10.5126,
+            10.8622,
+            11.3403,
+            10.6141,
+            10.7047
           ]
         },
         {
@@ -1169,17 +1169,17 @@
           "command": "fd --no-ignore -t d . tree",
           "status": "ok",
           "error": "",
-          "median_ms": 14.7078,
-          "min_ms": 14.4732,
-          "mean_ms": 14.781,
-          "stdev_ms": 0.2905,
-          "ratio_vs_blood": 0.7533,
+          "median_ms": 14.5184,
+          "min_ms": 12.6656,
+          "mean_ms": 14.5955,
+          "stdev_ms": 1.5005,
+          "ratio_vs_blood": 0.7373,
           "times_ms": [
-            14.6398,
-            14.8405,
-            15.2436,
-            14.4732,
-            14.7078
+            12.6656,
+            16.3965,
+            14.5184,
+            15.7011,
+            13.6957
           ]
         },
         {
@@ -1189,17 +1189,17 @@
           "command": "gfind tree -mindepth 1 -type d",
           "status": "ok",
           "error": "",
-          "median_ms": 16.1493,
-          "min_ms": 15.7908,
-          "mean_ms": 16.1736,
-          "stdev_ms": 0.333,
-          "ratio_vs_blood": 0.686,
+          "median_ms": 15.119,
+          "min_ms": 14.5408,
+          "mean_ms": 15.0023,
+          "stdev_ms": 0.3557,
+          "ratio_vs_blood": 0.708,
           "times_ms": [
-            16.2819,
-            16.6694,
-            15.7908,
-            16.1493,
-            15.9766
+            15.4505,
+            15.142,
+            14.5408,
+            15.119,
+            14.7592
           ]
         },
         {
@@ -1209,17 +1209,17 @@
           "command": "find tree -mindepth 1 -type d",
           "status": "ok",
           "error": "",
-          "median_ms": 27.4593,
-          "min_ms": 27.4483,
-          "mean_ms": 27.8881,
-          "stdev_ms": 0.8503,
-          "ratio_vs_blood": 0.4035,
+          "median_ms": 28.9195,
+          "min_ms": 28.444,
+          "mean_ms": 29.08,
+          "stdev_ms": 0.5379,
+          "ratio_vs_blood": 0.3702,
           "times_ms": [
-            27.4483,
-            27.681,
-            27.4593,
-            29.399,
-            27.453
+            28.9195,
+            28.444,
+            29.2376,
+            29.8986,
+            28.9003
           ]
         }
       ]
@@ -1239,17 +1239,17 @@
           "command": "bfd --no-ignore -t f -d 2 . tree",
           "status": "ok",
           "error": "",
-          "median_ms": 3.2068,
-          "min_ms": 3.057,
-          "mean_ms": 3.2061,
-          "stdev_ms": 0.141,
+          "median_ms": 2.9752,
+          "min_ms": 2.7157,
+          "mean_ms": 2.9652,
+          "stdev_ms": 0.2157,
           "ratio_vs_blood": null,
           "times_ms": [
-            3.0757,
-            3.3193,
-            3.3718,
-            3.057,
-            3.2068
+            2.7157,
+            2.9752,
+            2.9925,
+            3.2954,
+            2.8472
           ]
         },
         {
@@ -1259,17 +1259,17 @@
           "command": "fd --no-ignore -t f -d 2 . tree",
           "status": "ok",
           "error": "",
-          "median_ms": 7.191,
-          "min_ms": 6.7141,
-          "mean_ms": 7.1575,
-          "stdev_ms": 0.2951,
-          "ratio_vs_blood": 0.4459,
+          "median_ms": 6.9016,
+          "min_ms": 6.1277,
+          "mean_ms": 7.0535,
+          "stdev_ms": 0.8248,
+          "ratio_vs_blood": 0.4311,
           "times_ms": [
-            7.258,
-            7.097,
-            6.7141,
-            7.191,
-            7.5274
+            6.9016,
+            6.1277,
+            7.3316,
+            8.303,
+            6.6035
           ]
         },
         {
@@ -1279,17 +1279,17 @@
           "command": "gfind tree -maxdepth 2 -type f",
           "status": "ok",
           "error": "",
-          "median_ms": 4.0725,
-          "min_ms": 4.008,
-          "mean_ms": 4.1293,
-          "stdev_ms": 0.1821,
-          "ratio_vs_blood": 0.7874,
+          "median_ms": 3.2054,
+          "min_ms": 2.9323,
+          "mean_ms": 3.2733,
+          "stdev_ms": 0.3552,
+          "ratio_vs_blood": 0.9282,
           "times_ms": [
-            4.4468,
-            4.014,
-            4.0725,
-            4.008,
-            4.1052
+            3.0157,
+            3.8247,
+            2.9323,
+            3.3883,
+            3.2054
           ]
         },
         {
@@ -1299,17 +1299,17 @@
           "command": "find tree -maxdepth 2 -type f",
           "status": "ok",
           "error": "",
-          "median_ms": 3.5823,
-          "min_ms": 3.0945,
-          "mean_ms": 3.4966,
-          "stdev_ms": 0.2321,
-          "ratio_vs_blood": 0.8952,
+          "median_ms": 2.8733,
+          "min_ms": 2.8422,
+          "mean_ms": 3.1386,
+          "stdev_ms": 0.5117,
+          "ratio_vs_blood": 1.0355,
           "times_ms": [
-            3.5091,
-            3.5823,
-            3.6546,
-            3.0945,
-            3.6425
+            2.8422,
+            3.0932,
+            2.8496,
+            4.0349,
+            2.8733
           ]
         }
       ]
@@ -1329,17 +1329,17 @@
           "command": "bdu -s -k tree",
           "status": "ok",
           "error": "",
-          "median_ms": 10.1776,
-          "min_ms": 10.1517,
-          "mean_ms": 10.2739,
-          "stdev_ms": 0.196,
+          "median_ms": 9.9727,
+          "min_ms": 9.7373,
+          "mean_ms": 10.0296,
+          "stdev_ms": 0.3034,
           "ratio_vs_blood": null,
           "times_ms": [
-            10.1776,
-            10.6172,
-            10.2553,
-            10.1677,
-            10.1517
+            9.9727,
+            9.7373,
+            10.3321,
+            9.7473,
+            10.3587
           ]
         },
         {
@@ -1349,17 +1349,17 @@
           "command": "du -sk tree",
           "status": "ok",
           "error": "",
-          "median_ms": 60.505,
-          "min_ms": 60.172,
-          "mean_ms": 60.5233,
-          "stdev_ms": 0.4019,
-          "ratio_vs_blood": 0.1682,
+          "median_ms": 38.5664,
+          "min_ms": 36.1222,
+          "mean_ms": 38.1401,
+          "stdev_ms": 1.478,
+          "ratio_vs_blood": 0.2586,
           "times_ms": [
-            60.515,
-            60.172,
-            60.2374,
-            61.1871,
-            60.505
+            37.2912,
+            36.1222,
+            38.5664,
+            39.9872,
+            38.7335
           ]
         },
         {
@@ -1369,17 +1369,17 @@
           "command": "gdu -sk tree",
           "status": "ok",
           "error": "",
-          "median_ms": 58.9801,
-          "min_ms": 58.7652,
-          "mean_ms": 59.2681,
-          "stdev_ms": 0.7996,
-          "ratio_vs_blood": 0.1726,
+          "median_ms": 37.6418,
+          "min_ms": 36.8149,
+          "mean_ms": 38.0735,
+          "stdev_ms": 1.2516,
+          "ratio_vs_blood": 0.2649,
           "times_ms": [
-            58.7652,
-            59.0077,
-            60.6885,
-            58.9801,
-            58.899
+            39.3162,
+            36.8149,
+            37.1033,
+            39.4914,
+            37.6418
           ]
         },
         {
@@ -1389,17 +1389,17 @@
           "command": "dust -P -b -c -o k -d 0 tree",
           "status": "ok",
           "error": "",
-          "median_ms": 24.3013,
-          "min_ms": 23.7665,
-          "mean_ms": 24.2117,
-          "stdev_ms": 0.3575,
-          "ratio_vs_blood": 0.4188,
+          "median_ms": 20.8147,
+          "min_ms": 20.2986,
+          "mean_ms": 20.6846,
+          "stdev_ms": 0.3305,
+          "ratio_vs_blood": 0.4791,
           "times_ms": [
-            24.3013,
-            24.7019,
-            23.7665,
-            24.3113,
-            23.9776
+            20.8707,
+            20.2986,
+            21.0614,
+            20.3775,
+            20.8147
           ]
         }
       ]
@@ -1419,17 +1419,17 @@
           "command": "bdu -s -k .",
           "status": "ok",
           "error": "",
-          "median_ms": 11.8312,
-          "min_ms": 11.7004,
-          "mean_ms": 12.9555,
-          "stdev_ms": 2.6273,
+          "median_ms": 11.8644,
+          "min_ms": 11.4343,
+          "mean_ms": 13.0108,
+          "stdev_ms": 2.8806,
           "ratio_vs_blood": null,
           "times_ms": [
-            11.8469,
-            11.8312,
-            11.745,
-            11.7004,
-            17.654
+            11.6931,
+            11.4343,
+            11.8644,
+            11.909,
+            18.153
           ]
         },
         {
@@ -1439,17 +1439,17 @@
           "command": "du -sk .",
           "status": "ok",
           "error": "",
-          "median_ms": 74.6564,
-          "min_ms": 74.3775,
-          "mean_ms": 74.6754,
-          "stdev_ms": 0.3407,
-          "ratio_vs_blood": 0.1585,
+          "median_ms": 45.7085,
+          "min_ms": 44.4384,
+          "mean_ms": 45.8917,
+          "stdev_ms": 1.2296,
+          "ratio_vs_blood": 0.2596,
           "times_ms": [
-            74.3775,
-            75.2254,
-            74.6564,
-            74.71,
-            74.408
+            47.7721,
+            44.4384,
+            45.3595,
+            46.1799,
+            45.7085
           ]
         },
         {
@@ -1459,17 +1459,17 @@
           "command": "gdu -sk .",
           "status": "ok",
           "error": "",
-          "median_ms": 72.6318,
-          "min_ms": 72.4028,
-          "mean_ms": 73.1901,
-          "stdev_ms": 1.2439,
-          "ratio_vs_blood": 0.1629,
+          "median_ms": 47.1355,
+          "min_ms": 45.5325,
+          "mean_ms": 46.6954,
+          "stdev_ms": 0.9261,
+          "ratio_vs_blood": 0.2517,
           "times_ms": [
-            72.5175,
-            72.6318,
-            75.3759,
-            72.4028,
-            73.0223
+            45.5325,
+            47.4933,
+            47.1355,
+            47.4467,
+            45.8688
           ]
         },
         {
@@ -1479,17 +1479,17 @@
           "command": "dust -P -b -c -o k -d 0 .",
           "status": "ok",
           "error": "",
-          "median_ms": 29.0186,
-          "min_ms": 28.7804,
-          "mean_ms": 28.9645,
-          "stdev_ms": 0.1365,
-          "ratio_vs_blood": 0.4077,
+          "median_ms": 24.4516,
+          "min_ms": 23.8499,
+          "mean_ms": 24.2914,
+          "stdev_ms": 0.2882,
+          "ratio_vs_blood": 0.4852,
           "times_ms": [
-            29.102,
-            28.8638,
-            28.7804,
-            29.0186,
-            29.0576
+            23.8499,
+            24.1517,
+            24.4603,
+            24.5436,
+            24.4516
           ]
         }
       ]
@@ -1509,17 +1509,17 @@
           "command": "bdu -d 1 -k tree",
           "status": "ok",
           "error": "",
-          "median_ms": 10.0803,
-          "min_ms": 9.8134,
-          "mean_ms": 11.5694,
-          "stdev_ms": 3.5115,
+          "median_ms": 9.7862,
+          "min_ms": 9.721,
+          "mean_ms": 11.369,
+          "stdev_ms": 3.515,
           "ratio_vs_blood": null,
           "times_ms": [
-            9.8134,
-            9.9197,
-            10.1882,
-            17.8457,
-            10.0803
+            9.721,
+            9.7862,
+            9.7302,
+            17.6545,
+            9.9529
           ]
         },
         {
@@ -1529,17 +1529,17 @@
           "command": "du -d 1 -k tree",
           "status": "ok",
           "error": "",
-          "median_ms": 60.1585,
-          "min_ms": 59.099,
-          "mean_ms": 60.0379,
-          "stdev_ms": 0.605,
-          "ratio_vs_blood": 0.1676,
+          "median_ms": 37.8308,
+          "min_ms": 37.0438,
+          "mean_ms": 37.9215,
+          "stdev_ms": 0.6445,
+          "ratio_vs_blood": 0.2587,
           "times_ms": [
-            59.099,
-            59.8825,
-            60.7113,
-            60.1585,
-            60.3382
+            37.6552,
+            38.6969,
+            37.0438,
+            38.3808,
+            37.8308
           ]
         },
         {
@@ -1549,17 +1549,17 @@
           "command": "gdu -d 1 -k tree",
           "status": "ok",
           "error": "",
-          "median_ms": 59.5015,
-          "min_ms": 58.1833,
-          "mean_ms": 59.5593,
-          "stdev_ms": 1.125,
-          "ratio_vs_blood": 0.1694,
+          "median_ms": 36.4063,
+          "min_ms": 35.7807,
+          "mean_ms": 37.2075,
+          "stdev_ms": 1.6171,
+          "ratio_vs_blood": 0.2688,
           "times_ms": [
-            58.1833,
-            59.6085,
-            61.3015,
-            59.5015,
-            59.2018
+            35.7807,
+            36.2362,
+            39.7348,
+            37.8794,
+            36.4063
           ]
         },
         {
@@ -1569,17 +1569,17 @@
           "command": "dust -P -b -c -o k -d 1 -p tree",
           "status": "ok",
           "error": "",
-          "median_ms": 24.4999,
-          "min_ms": 24.1049,
-          "mean_ms": 24.4157,
-          "stdev_ms": 0.2946,
-          "ratio_vs_blood": 0.4114,
+          "median_ms": 20.6098,
+          "min_ms": 20.3628,
+          "mean_ms": 20.593,
+          "stdev_ms": 0.2304,
+          "ratio_vs_blood": 0.4748,
           "times_ms": [
-            24.1192,
-            24.774,
-            24.1049,
-            24.5807,
-            24.4999
+            20.6287,
+            20.9483,
+            20.4152,
+            20.3628,
+            20.6098
           ]
         }
       ]
@@ -1599,17 +1599,17 @@
           "command": "bjq -c . data.json",
           "status": "ok",
           "error": "",
-          "median_ms": 26.1728,
-          "min_ms": 25.5731,
-          "mean_ms": 26.0195,
-          "stdev_ms": 0.3099,
+          "median_ms": 25.6139,
+          "min_ms": 25.2803,
+          "mean_ms": 25.8893,
+          "stdev_ms": 0.626,
           "ratio_vs_blood": null,
           "times_ms": [
-            26.2109,
-            26.315,
-            26.1728,
-            25.5731,
-            25.826
+            26.5447,
+            26.5806,
+            25.4272,
+            25.2803,
+            25.6139
           ]
         },
         {
@@ -1619,17 +1619,17 @@
           "command": "jq -c . data.json",
           "status": "ok",
           "error": "",
-          "median_ms": 510.1789,
-          "min_ms": 503.6811,
-          "mean_ms": 511.3354,
-          "stdev_ms": 7.1626,
-          "ratio_vs_blood": 0.0513,
+          "median_ms": 508.9852,
+          "min_ms": 499.5011,
+          "mean_ms": 507.4272,
+          "stdev_ms": 6.8303,
+          "ratio_vs_blood": 0.0503,
           "times_ms": [
-            508.9878,
-            510.1789,
-            510.6889,
-            523.1404,
-            503.6811
+            514.645,
+            508.9852,
+            512.8717,
+            501.1328,
+            499.5011
           ]
         },
         {
@@ -1639,17 +1639,17 @@
           "command": "/usr/bin/jq -c . data.json",
           "status": "ok",
           "error": "",
-          "median_ms": 513.3392,
-          "min_ms": 503.905,
-          "mean_ms": 513.9431,
-          "stdev_ms": 10.4745,
-          "ratio_vs_blood": 0.051,
+          "median_ms": 506.2652,
+          "min_ms": 503.4968,
+          "mean_ms": 509.4391,
+          "stdev_ms": 6.1681,
+          "ratio_vs_blood": 0.0506,
           "times_ms": [
-            517.0894,
-            513.3392,
-            529.9331,
-            505.4488,
-            503.905
+            516.5805,
+            515.6155,
+            506.2652,
+            503.4968,
+            505.2377
           ]
         },
         {
@@ -1659,17 +1659,17 @@
           "command": "gojq -c . data.json",
           "status": "ok",
           "error": "",
-          "median_ms": 239.9139,
-          "min_ms": 237.3887,
-          "mean_ms": 240.0099,
-          "stdev_ms": 2.6536,
-          "ratio_vs_blood": 0.1091,
+          "median_ms": 242.8606,
+          "min_ms": 237.1335,
+          "mean_ms": 241.9467,
+          "stdev_ms": 4.6048,
+          "ratio_vs_blood": 0.1055,
           "times_ms": [
-            237.3887,
-            240.6331,
-            244.115,
-            239.9139,
-            237.9987
+            242.8606,
+            248.1335,
+            237.647,
+            243.959,
+            237.1335
           ]
         },
         {
@@ -1679,17 +1679,17 @@
           "command": "jaq -c . data.json",
           "status": "ok",
           "error": "",
-          "median_ms": 177.9359,
-          "min_ms": 173.56,
-          "mean_ms": 177.6973,
-          "stdev_ms": 2.7912,
-          "ratio_vs_blood": 0.1471,
+          "median_ms": 176.799,
+          "min_ms": 175.5272,
+          "mean_ms": 179.2063,
+          "stdev_ms": 5.8922,
+          "ratio_vs_blood": 0.1449,
           "times_ms": [
-            177.9359,
-            180.8214,
-            179.4863,
-            176.6829,
-            173.56
+            189.6765,
+            177.4066,
+            175.5272,
+            176.799,
+            176.6222
           ]
         }
       ]
@@ -1709,17 +1709,17 @@
           "command": "bjq -c '.[] | select(.active and .score >= 500) | {id: .id, name: .name, score: .score}' data.json",
           "status": "ok",
           "error": "",
-          "median_ms": 36.9739,
-          "min_ms": 36.802,
-          "mean_ms": 37.0481,
-          "stdev_ms": 0.2353,
+          "median_ms": 37.7904,
+          "min_ms": 37.1311,
+          "mean_ms": 38.2298,
+          "stdev_ms": 1.5203,
           "ratio_vs_blood": null,
           "times_ms": [
-            36.9001,
-            37.3912,
-            36.9739,
-            36.802,
-            37.1733
+            37.3764,
+            37.1311,
+            37.9668,
+            37.7904,
+            40.8845
           ]
         },
         {
@@ -1729,17 +1729,17 @@
           "command": "jq -c '.[] | select(.active and .score >= 500) | {id: .id, name: .name, score: .score}' data.json",
           "status": "ok",
           "error": "",
-          "median_ms": 230.5614,
-          "min_ms": 220.5344,
-          "mean_ms": 228.3748,
-          "stdev_ms": 5.5493,
-          "ratio_vs_blood": 0.1604,
+          "median_ms": 229.5842,
+          "min_ms": 227.0617,
+          "mean_ms": 230.9384,
+          "stdev_ms": 3.6417,
+          "ratio_vs_blood": 0.1646,
           "times_ms": [
-            230.5614,
-            232.526,
-            224.7349,
-            220.5344,
-            233.5174
+            229.5842,
+            228.5376,
+            227.0617,
+            233.9479,
+            235.5607
           ]
         },
         {
@@ -1749,17 +1749,17 @@
           "command": "/usr/bin/jq -c '.[] | select(.active and .score >= 500) | {id: .id, name: .name, score: .score}' data.json",
           "status": "ok",
           "error": "",
-          "median_ms": 220.5527,
-          "min_ms": 219.9607,
-          "mean_ms": 221.2721,
-          "stdev_ms": 1.6269,
-          "ratio_vs_blood": 0.1676,
+          "median_ms": 222.0833,
+          "min_ms": 217.5238,
+          "mean_ms": 222.8585,
+          "stdev_ms": 5.83,
+          "ratio_vs_blood": 0.1702,
           "times_ms": [
-            222.1497,
-            219.9894,
-            219.9607,
-            220.5527,
-            223.7081
+            219.5662,
+            217.5238,
+            222.0833,
+            232.6515,
+            222.4678
           ]
         },
         {
@@ -1769,17 +1769,17 @@
           "command": "gojq -c '.[] | select(.active and .score >= 500) | {id: .id, name: .name, score: .score}' data.json",
           "status": "ok",
           "error": "",
-          "median_ms": 239.9381,
-          "min_ms": 237.4491,
-          "mean_ms": 240.0671,
-          "stdev_ms": 2.2029,
-          "ratio_vs_blood": 0.1541,
+          "median_ms": 241.3975,
+          "min_ms": 238.7693,
+          "mean_ms": 241.7418,
+          "stdev_ms": 2.49,
+          "ratio_vs_blood": 0.1565,
           "times_ms": [
-            243.4304,
-            239.0383,
-            237.4491,
-            239.9381,
-            240.4796
+            240.2942,
+            238.7693,
+            241.3975,
+            243.0289,
+            245.2193
           ]
         },
         {
@@ -1789,17 +1789,17 @@
           "command": "jaq -c '.[] | select(.active and .score >= 500) | {id: .id, name: .name, score: .score}' data.json",
           "status": "ok",
           "error": "",
-          "median_ms": 191.647,
-          "min_ms": 190.911,
-          "mean_ms": 191.779,
-          "stdev_ms": 0.7157,
-          "ratio_vs_blood": 0.1929,
+          "median_ms": 194.3107,
+          "min_ms": 192.5516,
+          "mean_ms": 195.911,
+          "stdev_ms": 3.5839,
+          "ratio_vs_blood": 0.1945,
           "times_ms": [
-            191.3916,
-            192.7603,
-            192.1852,
-            190.911,
-            191.647
+            192.5516,
+            194.216,
+            196.7367,
+            194.3107,
+            201.7399
           ]
         }
       ]
@@ -1819,17 +1819,17 @@
           "command": "bjq -c 'group_by(.category) | map({category: .[0].category, count: length, total: (map(.score) | add)})' data.json",
           "status": "ok",
           "error": "",
-          "median_ms": 140.9393,
-          "min_ms": 137.0192,
-          "mean_ms": 140.0774,
-          "stdev_ms": 2.0944,
+          "median_ms": 137.6521,
+          "min_ms": 132.1108,
+          "mean_ms": 137.5581,
+          "stdev_ms": 4.7717,
           "ratio_vs_blood": null,
           "times_ms": [
-            142.2097,
-            137.0192,
-            138.905,
-            140.9393,
-            141.3139
+            133.4806,
+            141.889,
+            137.6521,
+            142.6582,
+            132.1108
           ]
         },
         {
@@ -1839,17 +1839,17 @@
           "command": "jq -c 'group_by(.category) | map({category: .[0].category, count: length, total: (map(.score) | add)})' data.json",
           "status": "ok",
           "error": "",
-          "median_ms": 377.414,
-          "min_ms": 374.8263,
-          "mean_ms": 376.772,
-          "stdev_ms": 1.3282,
-          "ratio_vs_blood": 0.3734,
+          "median_ms": 361.7245,
+          "min_ms": 353.233,
+          "mean_ms": 362.6799,
+          "stdev_ms": 7.1024,
+          "ratio_vs_blood": 0.3805,
           "times_ms": [
-            374.8263,
-            377.4263,
-            376.0432,
-            378.1503,
-            377.414
+            361.7245,
+            369.0852,
+            370.2731,
+            359.0839,
+            353.233
           ]
         },
         {
@@ -1859,17 +1859,17 @@
           "command": "/usr/bin/jq -c 'group_by(.category) | map({category: .[0].category, count: length, total: (map(.score) | add)})' data.json",
           "status": "ok",
           "error": "",
-          "median_ms": 333.416,
-          "min_ms": 332.7238,
-          "mean_ms": 333.7845,
-          "stdev_ms": 1.0318,
-          "ratio_vs_blood": 0.4227,
+          "median_ms": 321.2312,
+          "min_ms": 314.2872,
+          "mean_ms": 320.2935,
+          "stdev_ms": 5.4284,
+          "ratio_vs_blood": 0.4285,
           "times_ms": [
-            332.7238,
-            333.9754,
-            333.416,
-            333.3563,
-            335.4512
+            321.3157,
+            328.3036,
+            316.3298,
+            314.2872,
+            321.2312
           ]
         },
         {
@@ -1879,17 +1879,17 @@
           "command": "gojq -c 'group_by(.category) | map({category: .[0].category, count: length, total: (map(.score) | add)})' data.json",
           "status": "ok",
           "error": "",
-          "median_ms": 285.8771,
-          "min_ms": 285.1584,
-          "mean_ms": 286.2279,
-          "stdev_ms": 1.1694,
-          "ratio_vs_blood": 0.493,
+          "median_ms": 281.9638,
+          "min_ms": 274.0701,
+          "mean_ms": 279.8084,
+          "stdev_ms": 4.7005,
+          "ratio_vs_blood": 0.4882,
           "times_ms": [
-            285.8771,
-            285.1584,
-            287.2476,
-            285.1866,
-            287.6698
+            283.9869,
+            283.5831,
+            274.0701,
+            281.9638,
+            275.4382
           ]
         },
         {
@@ -1899,17 +1899,17 @@
           "command": "jaq -c 'group_by(.category) | map({category: .[0].category, count: length, total: (map(.score) | add)})' data.json",
           "status": "ok",
           "error": "",
-          "median_ms": 209.3657,
-          "min_ms": 206.4788,
-          "mean_ms": 209.9229,
-          "stdev_ms": 2.628,
-          "ratio_vs_blood": 0.6732,
+          "median_ms": 205.8217,
+          "min_ms": 200.5741,
+          "mean_ms": 206.4946,
+          "stdev_ms": 4.0921,
+          "ratio_vs_blood": 0.6688,
           "times_ms": [
-            213.4935,
-            209.3657,
-            208.9956,
-            211.2807,
-            206.4788
+            205.6617,
+            211.4739,
+            205.8217,
+            208.9415,
+            200.5741
           ]
         }
       ]
@@ -1929,17 +1929,17 @@
           "command": "bjq -c 'select(.active and .score >= 500) | [.id, .category, .score]' events.ndjson",
           "status": "ok",
           "error": "",
-          "median_ms": 46.7573,
-          "min_ms": 46.072,
-          "mean_ms": 46.654,
-          "stdev_ms": 0.345,
+          "median_ms": 46.0128,
+          "min_ms": 45.4965,
+          "mean_ms": 45.9893,
+          "stdev_ms": 0.3407,
           "ratio_vs_blood": null,
           "times_ms": [
-            46.072,
-            46.763,
-            46.9914,
-            46.7573,
-            46.6863
+            45.8836,
+            46.128,
+            45.4965,
+            46.4257,
+            46.0128
           ]
         },
         {
@@ -1949,17 +1949,17 @@
           "command": "jq -c 'select(.active and .score >= 500) | [.id, .category, .score]' events.ndjson",
           "status": "ok",
           "error": "",
-          "median_ms": 157.3682,
-          "min_ms": 155.5565,
-          "mean_ms": 157.3704,
-          "stdev_ms": 1.7228,
-          "ratio_vs_blood": 0.2971,
+          "median_ms": 156.3618,
+          "min_ms": 155.1249,
+          "mean_ms": 156.1782,
+          "stdev_ms": 0.6018,
+          "ratio_vs_blood": 0.2943,
           "times_ms": [
-            158.5537,
-            157.3682,
-            155.8185,
-            155.5565,
-            159.5552
+            156.6491,
+            155.1249,
+            156.3618,
+            156.4238,
+            156.3314
           ]
         },
         {
@@ -1969,17 +1969,17 @@
           "command": "/usr/bin/jq -c 'select(.active and .score >= 500) | [.id, .category, .score]' events.ndjson",
           "status": "ok",
           "error": "",
-          "median_ms": 150.9225,
-          "min_ms": 147.9843,
-          "mean_ms": 150.9742,
-          "stdev_ms": 2.1813,
-          "ratio_vs_blood": 0.3098,
+          "median_ms": 146.934,
+          "min_ms": 145.2228,
+          "mean_ms": 146.9345,
+          "stdev_ms": 1.2287,
+          "ratio_vs_blood": 0.3132,
           "times_ms": [
-            149.8404,
-            147.9843,
-            150.9225,
-            152.8534,
-            153.2705
+            146.934,
+            148.6955,
+            145.2228,
+            146.8513,
+            146.9688
           ]
         },
         {
@@ -1989,17 +1989,17 @@
           "command": "gojq -c 'select(.active and .score >= 500) | [.id, .category, .score]' events.ndjson",
           "status": "ok",
           "error": "",
-          "median_ms": 217.835,
-          "min_ms": 217.1685,
-          "mean_ms": 218.5014,
-          "stdev_ms": 1.4239,
-          "ratio_vs_blood": 0.2146,
+          "median_ms": 212.397,
+          "min_ms": 211.4914,
+          "mean_ms": 213.3622,
+          "stdev_ms": 2.3497,
+          "ratio_vs_blood": 0.2166,
           "times_ms": [
-            220.3603,
-            217.4707,
-            219.6725,
-            217.835,
-            217.1685
+            214.1049,
+            217.1392,
+            212.397,
+            211.4914,
+            211.6784
           ]
         },
         {
@@ -2009,17 +2009,17 @@
           "command": "jaq -c 'select(.active and .score >= 500) | [.id, .category, .score]' events.ndjson",
           "status": "ok",
           "error": "",
-          "median_ms": 142.1423,
-          "min_ms": 141.604,
-          "mean_ms": 142.1439,
-          "stdev_ms": 0.357,
-          "ratio_vs_blood": 0.3289,
+          "median_ms": 139.8426,
+          "min_ms": 138.4602,
+          "mean_ms": 139.6771,
+          "stdev_ms": 0.7656,
+          "ratio_vs_blood": 0.329,
           "times_ms": [
-            142.1423,
-            141.604,
-            142.2939,
-            142.0952,
-            142.5838
+            138.4602,
+            139.5511,
+            140.0133,
+            140.5182,
+            139.8426
           ]
         }
       ]
@@ -2039,17 +2039,17 @@
           "command": "bawk -F, '{s += $4} END {printf \"%.2f\\n\", s}' rows.csv",
           "status": "ok",
           "error": "",
-          "median_ms": 17.7168,
-          "min_ms": 17.1745,
-          "mean_ms": 17.6757,
-          "stdev_ms": 0.3675,
+          "median_ms": 17.1931,
+          "min_ms": 17.05,
+          "mean_ms": 17.1985,
+          "stdev_ms": 0.1183,
           "ratio_vs_blood": null,
           "times_ms": [
-            18.1949,
-            17.5568,
-            17.7168,
-            17.7355,
-            17.1745
+            17.298,
+            17.1931,
+            17.3316,
+            17.1196,
+            17.05
           ]
         },
         {
@@ -2059,17 +2059,17 @@
           "command": "awk -F, '{s += $4} END {printf \"%.2f\\n\", s}' rows.csv",
           "status": "ok",
           "error": "",
-          "median_ms": 337.9354,
-          "min_ms": 336.8753,
-          "mean_ms": 338.4409,
-          "stdev_ms": 1.6229,
-          "ratio_vs_blood": 0.0524,
+          "median_ms": 323.6422,
+          "min_ms": 320.1435,
+          "mean_ms": 323.1458,
+          "stdev_ms": 1.725,
+          "ratio_vs_blood": 0.0531,
           "times_ms": [
-            336.8753,
-            337.7086,
-            341.1392,
-            337.9354,
-            338.5461
+            323.7921,
+            323.5775,
+            324.5736,
+            320.1435,
+            323.6422
           ]
         },
         {
@@ -2079,17 +2079,17 @@
           "command": "gawk -F, '{s += $4} END {printf \"%.2f\\n\", s}' rows.csv",
           "status": "ok",
           "error": "",
-          "median_ms": 72.6727,
-          "min_ms": 71.1733,
-          "mean_ms": 72.3651,
-          "stdev_ms": 1.0045,
-          "ratio_vs_blood": 0.2438,
+          "median_ms": 71.1985,
+          "min_ms": 69.7943,
+          "mean_ms": 71.8818,
+          "stdev_ms": 1.7303,
+          "ratio_vs_blood": 0.2415,
           "times_ms": [
-            71.4957,
-            71.1733,
-            72.9045,
-            73.5793,
-            72.6727
+            73.8537,
+            73.4944,
+            71.1985,
+            71.0682,
+            69.7943
           ]
         },
         {
@@ -2099,17 +2099,17 @@
           "command": "mawk -F, '{s += $4} END {printf \"%.2f\\n\", s}' rows.csv",
           "status": "ok",
           "error": "",
-          "median_ms": 56.1753,
-          "min_ms": 55.0653,
-          "mean_ms": 55.7662,
-          "stdev_ms": 0.5977,
-          "ratio_vs_blood": 0.3154,
+          "median_ms": 54.687,
+          "min_ms": 54.3094,
+          "mean_ms": 54.9133,
+          "stdev_ms": 0.6446,
+          "ratio_vs_blood": 0.3144,
           "times_ms": [
-            55.1607,
-            55.0653,
-            56.1753,
-            56.2382,
-            56.1913
+            55.1065,
+            54.687,
+            54.3094,
+            54.5227,
+            55.941
           ]
         }
       ]
@@ -2129,17 +2129,17 @@
           "command": "bawk -F, '$5 == \"active\" && $3 == \"cat_7\" {n++} END {print n}' rows.csv",
           "status": "ok",
           "error": "",
-          "median_ms": 19.3017,
-          "min_ms": 19.0851,
-          "mean_ms": 19.2953,
-          "stdev_ms": 0.1522,
+          "median_ms": 19.2666,
+          "min_ms": 18.4187,
+          "mean_ms": 19.2697,
+          "stdev_ms": 0.5738,
           "ratio_vs_blood": null,
           "times_ms": [
-            19.3017,
-            19.4738,
-            19.3982,
-            19.2178,
-            19.0851
+            19.2666,
+            19.0735,
+            18.4187,
+            19.8328,
+            19.7568
           ]
         },
         {
@@ -2149,17 +2149,17 @@
           "command": "awk -F, '$5 == \"active\" && $3 == \"cat_7\" {n++} END {print n}' rows.csv",
           "status": "ok",
           "error": "",
-          "median_ms": 352.825,
-          "min_ms": 345.4329,
-          "mean_ms": 351.2389,
-          "stdev_ms": 3.3053,
-          "ratio_vs_blood": 0.0547,
+          "median_ms": 341.8551,
+          "min_ms": 340.1891,
+          "mean_ms": 347.0912,
+          "stdev_ms": 8.5891,
+          "ratio_vs_blood": 0.0564,
           "times_ms": [
-            352.825,
-            353.3337,
-            351.6577,
-            352.9449,
-            345.4329
+            353.8287,
+            340.1891,
+            340.8458,
+            358.7374,
+            341.8551
           ]
         },
         {
@@ -2169,17 +2169,17 @@
           "command": "gawk -F, '$5 == \"active\" && $3 == \"cat_7\" {n++} END {print n}' rows.csv",
           "status": "ok",
           "error": "",
-          "median_ms": 92.028,
-          "min_ms": 88.9293,
-          "mean_ms": 91.1821,
-          "stdev_ms": 1.8146,
-          "ratio_vs_blood": 0.2097,
+          "median_ms": 90.8871,
+          "min_ms": 89.0605,
+          "mean_ms": 90.8924,
+          "stdev_ms": 1.1831,
+          "ratio_vs_blood": 0.212,
           "times_ms": [
-            93.2634,
-            92.028,
-            92.0324,
-            88.9293,
-            89.6573
+            90.8871,
+            90.762,
+            89.0605,
+            91.4948,
+            92.2574
           ]
         },
         {
@@ -2189,17 +2189,17 @@
           "command": "mawk -F, '$5 == \"active\" && $3 == \"cat_7\" {n++} END {print n}' rows.csv",
           "status": "ok",
           "error": "",
-          "median_ms": 56.6759,
-          "min_ms": 55.3108,
-          "mean_ms": 56.2097,
-          "stdev_ms": 0.7491,
-          "ratio_vs_blood": 0.3406,
+          "median_ms": 56.2281,
+          "min_ms": 55.6733,
+          "mean_ms": 56.2563,
+          "stdev_ms": 0.6212,
+          "ratio_vs_blood": 0.3427,
           "times_ms": [
-            56.6759,
-            56.7435,
-            55.4774,
-            55.3108,
-            56.8406
+            56.2281,
+            55.6733,
+            55.76,
+            57.2244,
+            56.3959
           ]
         }
       ]
@@ -2219,17 +2219,17 @@
           "command": "bawk -F, '$2 ~ /^item_00[0-9]+$/ {n++} END {print n}' rows.csv",
           "status": "ok",
           "error": "",
-          "median_ms": 28.7778,
-          "min_ms": 28.1977,
-          "mean_ms": 28.7218,
-          "stdev_ms": 0.3112,
+          "median_ms": 29.1155,
+          "min_ms": 28.7741,
+          "mean_ms": 29.4137,
+          "stdev_ms": 0.7967,
           "ratio_vs_blood": null,
           "times_ms": [
-            28.9903,
-            28.1977,
-            28.7778,
-            28.915,
-            28.7281
+            28.7741,
+            30.7912,
+            29.1155,
+            29.3462,
+            29.0412
           ]
         },
         {
@@ -2239,17 +2239,17 @@
           "command": "awk -F, '$2 ~ /^item_00[0-9]+$/ {n++} END {print n}' rows.csv",
           "status": "ok",
           "error": "",
-          "median_ms": 355.6393,
-          "min_ms": 352.2516,
-          "mean_ms": 357.6497,
-          "stdev_ms": 5.9185,
-          "ratio_vs_blood": 0.0809,
+          "median_ms": 354.9293,
+          "min_ms": 349.7611,
+          "mean_ms": 358.2925,
+          "stdev_ms": 10.1474,
+          "ratio_vs_blood": 0.082,
           "times_ms": [
-            352.2516,
-            367.5032,
-            355.6393,
-            354.5763,
-            358.278
+            354.9293,
+            349.7611,
+            349.9813,
+            373.6187,
+            363.1721
           ]
         },
         {
@@ -2259,17 +2259,17 @@
           "command": "gawk -F, '$2 ~ /^item_00[0-9]+$/ {n++} END {print n}' rows.csv",
           "status": "ok",
           "error": "",
-          "median_ms": 77.6601,
-          "min_ms": 76.431,
-          "mean_ms": 77.3406,
-          "stdev_ms": 0.8707,
-          "ratio_vs_blood": 0.3706,
+          "median_ms": 77.311,
+          "min_ms": 75.2241,
+          "mean_ms": 77.1522,
+          "stdev_ms": 1.5806,
+          "ratio_vs_blood": 0.3766,
           "times_ms": [
-            77.6601,
-            77.6805,
-            76.4767,
-            78.4545,
-            76.431
+            76.279,
+            75.2241,
+            77.311,
+            79.4725,
+            77.4743
           ]
         },
         {
@@ -2279,17 +2279,17 @@
           "command": "mawk -F, '$2 ~ /^item_00[0-9]+$/ {n++} END {print n}' rows.csv",
           "status": "ok",
           "error": "",
-          "median_ms": 52.3954,
-          "min_ms": 51.5325,
-          "mean_ms": 52.2383,
-          "stdev_ms": 0.6028,
-          "ratio_vs_blood": 0.5492,
+          "median_ms": 52.7987,
+          "min_ms": 52.3197,
+          "mean_ms": 52.8374,
+          "stdev_ms": 0.3728,
+          "ratio_vs_blood": 0.5514,
           "times_ms": [
-            52.3954,
-            51.6831,
-            52.8728,
-            51.5325,
-            52.7075
+            52.3197,
+            52.7987,
+            52.748,
+            52.9735,
+            53.3472
           ]
         }
       ]
@@ -2309,17 +2309,17 @@
           "command": "bawk '{for (i = 1; i <= NF; i++) c[$i]++} END {for (w in c) print w, c[w]}' words.txt",
           "status": "ok",
           "error": "",
-          "median_ms": 44.1434,
-          "min_ms": 43.9882,
-          "mean_ms": 44.2339,
-          "stdev_ms": 0.3316,
+          "median_ms": 43.7545,
+          "min_ms": 43.5096,
+          "mean_ms": 43.7294,
+          "stdev_ms": 0.1347,
           "ratio_vs_blood": null,
           "times_ms": [
-            44.1434,
-            44.8008,
-            43.9882,
-            44.0107,
-            44.2263
+            43.7545,
+            43.811,
+            43.5096,
+            43.7131,
+            43.8587
           ]
         },
         {
@@ -2329,17 +2329,17 @@
           "command": "awk '{for (i = 1; i <= NF; i++) c[$i]++} END {for (w in c) print w, c[w]}' words.txt",
           "status": "ok",
           "error": "",
-          "median_ms": 451.1555,
-          "min_ms": 444.271,
-          "mean_ms": 450.0276,
-          "stdev_ms": 3.6452,
-          "ratio_vs_blood": 0.0978,
+          "median_ms": 442.3315,
+          "min_ms": 434.9659,
+          "mean_ms": 445.7593,
+          "stdev_ms": 13.3588,
+          "ratio_vs_blood": 0.0989,
           "times_ms": [
-            454.1458,
-            451.1555,
-            449.3747,
-            444.271,
-            451.191
+            434.9659,
+            442.3315,
+            445.8433,
+            468.4108,
+            437.2452
           ]
         },
         {
@@ -2349,17 +2349,17 @@
           "command": "gawk '{for (i = 1; i <= NF; i++) c[$i]++} END {for (w in c) print w, c[w]}' words.txt",
           "status": "ok",
           "error": "",
-          "median_ms": 253.4982,
-          "min_ms": 241.1023,
-          "mean_ms": 252.3433,
-          "stdev_ms": 9.3563,
-          "ratio_vs_blood": 0.1741,
+          "median_ms": 242.8913,
+          "min_ms": 240.0855,
+          "mean_ms": 245.3992,
+          "stdev_ms": 5.3672,
+          "ratio_vs_blood": 0.1801,
           "times_ms": [
-            260.6519,
-            261.9455,
-            253.4982,
-            241.1023,
-            244.5184
+            242.8913,
+            249.9216,
+            241.814,
+            240.0855,
+            252.2837
           ]
         },
         {
@@ -2369,17 +2369,17 @@
           "command": "mawk '{for (i = 1; i <= NF; i++) c[$i]++} END {for (w in c) print w, c[w]}' words.txt",
           "status": "ok",
           "error": "",
-          "median_ms": 144.5473,
-          "min_ms": 142.9445,
-          "mean_ms": 144.6719,
-          "stdev_ms": 1.5904,
-          "ratio_vs_blood": 0.3054,
+          "median_ms": 139.9186,
+          "min_ms": 139.7733,
+          "mean_ms": 140.7045,
+          "stdev_ms": 1.1926,
+          "ratio_vs_blood": 0.3127,
           "times_ms": [
-            144.6888,
-            147.2379,
-            144.5473,
-            142.9445,
-            143.9413
+            139.9186,
+            141.7033,
+            139.7733,
+            142.2779,
+            139.8493
           ]
         }
       ]
