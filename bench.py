@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Benchmark Homebrew blood-tools (bgrep, bfd, bdu, bjq, bawk) against equivalents."""
+"""Benchmark five CLI tools written in Blood (bgrep, bfd, bdu, bjq, bawk) against equivalents."""
 
 from __future__ import annotations
 
@@ -636,10 +636,19 @@ def build_workloads() -> list[Workload]:
                     "-l",
                     "-F",
                     "--no-config",
+                    "--no-ignore",
                     "xylophone_needle",
                     "text",
                 ],
-                "rg": ["rg", "-l", "-F", "--no-config", "xylophone_needle", "text"],
+                "rg": [
+                    "rg",
+                    "-l",
+                    "-F",
+                    "--no-config",
+                    "--no-ignore",
+                    "xylophone_needle",
+                    "text",
+                ],
                 "ag": ["ag", "-l", "-F", "xylophone_needle", "text"],
                 "ggrep": ["ggrep", "-rlF", "xylophone_needle", "text"],
                 "ugrep": ["ugrep", "-rlF", "--no-config", "xylophone_needle", "text"],
@@ -654,8 +663,15 @@ def build_workloads() -> list[Workload]:
             "List files matching a regex with alternation and quantifiers (-l -E)",
             "file_list",
             {
-                "bgrep": ["bgrep", "-l", "--no-config", grep_pattern, "text"],
-                "rg": ["rg", "-l", "--no-config", grep_pattern, "text"],
+                "bgrep": [
+                    "bgrep",
+                    "-l",
+                    "--no-config",
+                    "--no-ignore",
+                    grep_pattern,
+                    "text",
+                ],
+                "rg": ["rg", "-l", "--no-config", "--no-ignore", grep_pattern, "text"],
                 "ag": ["ag", "-l", grep_pattern, "text"],
                 "ggrep": ["ggrep", "-rlE", grep_pattern, "text"],
                 "ugrep": ["ugrep", "-rlE", "--no-config", grep_pattern, "text"],
@@ -676,6 +692,7 @@ def build_workloads() -> list[Workload]:
                     "-i",
                     "-F",
                     "--no-config",
+                    "--no-ignore",
                     "XYLOPHONE_NEEDLE",
                     "text",
                 ],
@@ -685,6 +702,7 @@ def build_workloads() -> list[Workload]:
                     "-i",
                     "-F",
                     "--no-config",
+                    "--no-ignore",
                     "XYLOPHONE_NEEDLE",
                     "text",
                 ],
@@ -719,8 +737,15 @@ def build_workloads() -> list[Workload]:
             "Count matching lines per file for a regex (-c -E)",
             "path_counts",
             {
-                "bgrep": ["bgrep", "-c", "--no-config", grep_pattern, "text"],
-                "rg": ["rg", "-c", "--no-config", grep_pattern, "text"],
+                "bgrep": [
+                    "bgrep",
+                    "-c",
+                    "--no-config",
+                    "--no-ignore",
+                    grep_pattern,
+                    "text",
+                ],
+                "rg": ["rg", "-c", "--no-config", "--no-ignore", grep_pattern, "text"],
                 "ag": ["ag", "-c", grep_pattern, "text"],
                 "ggrep": ["ggrep", "-rcE", grep_pattern, "text"],
                 "ugrep": ["ugrep", "-rcE", "--no-config", grep_pattern, "text"],
@@ -736,8 +761,8 @@ def build_workloads() -> list[Workload]:
             "List every regular file under tree/",
             "file_list",
             {
-                "bfd": ["bfd", "-t", "f", ".", "tree"],
-                "fd": ["fd", "-t", "f", ".", "tree"],
+                "bfd": ["bfd", "--no-ignore", "-t", "f", ".", "tree"],
+                "fd": ["fd", "--no-ignore", "-t", "f", ".", "tree"],
                 "gfind": ["gfind", "tree", "-type", "f"],
                 "find": ["find", "tree", "-type", "f"],
             },
@@ -748,8 +773,8 @@ def build_workloads() -> list[Workload]:
             "List files with extension .py under tree/",
             "file_list",
             {
-                "bfd": ["bfd", "-e", "py", ".", "tree"],
-                "fd": ["fd", "-e", "py", "-t", "f", ".", "tree"],
+                "bfd": ["bfd", "--no-ignore", "-e", "py", ".", "tree"],
+                "fd": ["fd", "--no-ignore", "-e", "py", "-t", "f", ".", "tree"],
                 "gfind": ["gfind", "tree", "-type", "f", "-name", "*.py"],
                 "find": ["find", "tree", "-type", "f", "-name", "*.py"],
             },
@@ -760,8 +785,8 @@ def build_workloads() -> list[Workload]:
             "List files whose basename matches the glob file_2?.* under tree/",
             "file_list",
             {
-                "bfd": ["bfd", "-g", "file_2?.*", "-t", "f", "tree"],
-                "fd": ["fd", "-g", "file_2?.*", "-t", "f", "tree"],
+                "bfd": ["bfd", "--no-ignore", "-g", "file_2?.*", "-t", "f", "tree"],
+                "fd": ["fd", "--no-ignore", "-g", "file_2?.*", "-t", "f", "tree"],
                 "gfind": ["gfind", "tree", "-type", "f", "-name", "file_2?.*"],
                 "find": ["find", "tree", "-type", "f", "-name", "file_2?.*"],
             },
@@ -772,8 +797,8 @@ def build_workloads() -> list[Workload]:
             "List subdirectories of tree/ (excluding tree/ itself)",
             "file_list",
             {
-                "bfd": ["bfd", "-t", "d", ".", "tree"],
-                "fd": ["fd", "-t", "d", ".", "tree"],
+                "bfd": ["bfd", "--no-ignore", "-t", "d", ".", "tree"],
+                "fd": ["fd", "--no-ignore", "-t", "d", ".", "tree"],
                 "gfind": ["gfind", "tree", "-mindepth", "1", "-type", "d"],
                 "find": ["find", "tree", "-mindepth", "1", "-type", "d"],
             },
@@ -784,8 +809,8 @@ def build_workloads() -> list[Workload]:
             "List files no deeper than two levels below tree/",
             "file_list",
             {
-                "bfd": ["bfd", "-t", "f", "-d", "2", ".", "tree"],
-                "fd": ["fd", "-t", "f", "-d", "2", ".", "tree"],
+                "bfd": ["bfd", "--no-ignore", "-t", "f", "-d", "2", ".", "tree"],
+                "fd": ["fd", "--no-ignore", "-t", "f", "-d", "2", ".", "tree"],
                 "gfind": ["gfind", "tree", "-maxdepth", "2", "-type", "f"],
                 "find": ["find", "tree", "-maxdepth", "2", "-type", "f"],
             },
@@ -1441,7 +1466,7 @@ def print_workload_console(result: dict) -> None:
 
 def render_markdown(meta: dict, results: list[dict]) -> str:
     lines: list[str] = []
-    lines.append("# blood-tools benchmark results")
+    lines.append("# Blood CLI tool benchmark results")
     lines.append("")
     lines.append(f"- Generated: {meta['timestamp']}")
     host = meta["host"]
@@ -1458,9 +1483,9 @@ def render_markdown(meta: dict, results: list[dict]) -> str:
     lines.append(
         f"- Method: {meta['warmup']} warmup run(s) + {meta['runs']} timed run(s) per command, "
         "stdout to /dev/null, median reported; correctness validated before timing. "
-        "In result tables, >1× faster means the tool beat the Blood tool; "
-        "<1× slower means it lost. In Summary, Blood / fastest equivalent <1× means "
-        "the Blood tool was faster than every equivalent."
+        "In result tables, >1× faster means the tool beat the Blood-written tool; "
+        "<1× slower means it lost. In Summary, Blood-written / fastest equivalent <1× means "
+        "the Blood-written tool was faster than every equivalent."
     )
     lines.append("")
     lines.append("## Tools")
@@ -1476,8 +1501,8 @@ def render_markdown(meta: dict, results: list[dict]) -> str:
     lines.append("## Summary")
     lines.append("")
     lines.append(
-        "| Suite | Workload | Blood tool | Blood median | Fastest equivalent | "
-        "Blood / fastest | Blood rank | Correctness |"
+        "| Suite | Workload | Blood-written tool | Blood-written median | Fastest equivalent | "
+        "Blood-written / fastest | Blood-written rank | Correctness |"
     )
     lines.append("|---|---|---|---:|---|---:|---|---|")
     for result in results:
@@ -1523,7 +1548,9 @@ def render_markdown(meta: dict, results: list[dict]) -> str:
         if result["reference_tool"]:
             lines.append(f"Reference output: `{result['reference_tool']}`")
             lines.append("")
-        lines.append("| Tool | Command | Median | Min | Stdev | vs blood | Check |")
+        lines.append(
+            "| Tool | Command | Median | Min | Stdev | vs Blood baseline | Check |"
+        )
         lines.append("|---|---|---:|---:|---:|---:|---|")
         for entry in result["tools"]:
             if entry["median_ms"] is not None:
@@ -1583,7 +1610,7 @@ def parse_suites(value: str, available: list[str]) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
-            "Benchmark Homebrew blood-tools (bgrep, bfd, bdu, bjq, bawk) "
+            "Benchmark five CLI tools written in Blood (bgrep, bfd, bdu, bjq, bawk) "
             "against their installed equivalents."
         )
     )
