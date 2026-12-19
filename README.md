@@ -47,7 +47,7 @@ On first run `./bench.py` builds `.bench-corpus/` (~170 MiB, deterministic seeds
 
 `index.html` + `assets/app.js` + `assets/style.css` fetch `results/results.json` live, so re-running `./bench.py` and reloading shows the new numbers. The page can filter by suite, compare per-workload bars, expand the exact command/timing stats, and lists tool paths/versions. Opening `index.html` directly from `file://` will not work because browsers block `fetch()` there; use `./serve.py`.
 
-The report is fully static: uploading `index.html`, `assets/`, and `results/` to any HTTP host works with no server-side component.
+The report is fully static: uploading `index.html`, `assets/`, and `results/` to any HTTP host works with no server-side component. `make` incrementally stages those files under `site/` (override with `make SITE_DIR=...`); `make clean` removes it.
 
 Latest run: [`results/RESULTS.md`](results/RESULTS.md).
 
