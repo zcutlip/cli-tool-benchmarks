@@ -136,6 +136,7 @@ h1 span {
 .btn {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   padding: 7px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -145,6 +146,12 @@ h1 span {
   font-weight: 550;
   text-decoration: none;
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.03);
+}
+
+.btn-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
 }
 
 .btn:hover {
