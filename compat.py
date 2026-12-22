@@ -340,6 +340,53 @@ PROBES = {
     ],
 }
 
+# Bad usage and runtime error cases for exit-code and stream-separation checks.
+# Each entry is (name, kind, argv); "usage" cases must exit 2.
+ERROR_PROBES = {
+    "grep": [
+        (
+            "unknown-flag",
+            "usage",
+            ["--no-such-flag", "xylophone_needle", "text/d00/mid_0.txt"],
+        ),
+        ("missing-value", "usage", ["-e"]),
+        ("no-args", "usage", []),
+        ("missing-file", "runtime", ["-F", "xylophone_needle", "no_such_file_xyz"]),
+    ],
+    "find": [
+        ("unknown-flag", "usage", ["--no-such-flag"]),
+        ("missing-value", "usage", ["--max-depth"]),
+        ("invalid-value", "usage", ["-t", "bogus", ".", "text/d00"]),
+        ("missing-path", "runtime", ["-t", "f", ".", "no_such_dir_xyz"]),
+    ],
+    "du": [
+        ("unknown-flag", "usage", ["--no-such-flag"]),
+        ("missing-value", "usage", ["-d"]),
+        ("invalid-value", "usage", ["--max-depth", "notanumber", "."]),
+        ("missing-path", "runtime", ["-s", "no_such_dir_xyz"]),
+    ],
+    "jq": [
+        ("unknown-flag", "usage", ["--no-such-flag", "."]),
+        ("invalid-value", "usage", ["--indent", "9", "-n", "."]),
+        ("bad-filter", "program", ["-n", ".["]),
+        ("missing-file", "runtime", ["-c", ".", "no_such_file_xyz"]),
+    ],
+    "awk": [
+        ("unknown-flag", "usage", ["--no-such-flag"]),
+        ("missing-value", "usage", ["-v"]),
+        ("bad-program", "program", ["BEGIN {"]),
+        ("missing-file", "runtime", ["{print}", "no_such_file_xyz"]),
+    ],
+}
+ERROR_REPEATS = 3
+
+# Probes whose output is human-facing presentation (ANSI styling).  They are
+# compared with SGR sequences stripped; a raw-only mismatch is reported as
+# cosmetic instead of counting against compatibility.
+PRESENTATION_PROBES = {
+    "jq": {"color-output"},
+}
+
 
 @dataclass
 class OptionSurface:
@@ -353,6 +400,7 @@ LONG_RE = re.compile(r"--([A-Za-z][A-Za-z0-9_-]*)(?:\(([a-z]+)\))?")
 NO_RE = re.compile(r"--\[no\]([A-Za-z][A-Za-z0-9_-]*)")
 DASH_RE = re.compile(r"(?<![\w-])-([A-Za-z0-9.@%?_][A-Za-z0-9.@%?_-]*)")
 ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
+ANSI_BYTES_RE = re.compile(rb"\x1b\[[0-9;]*m")
 
 
 def parse_options(text: str, source: str = "help") -> OptionSurface:
@@ -408,6 +456,7 @@ def option_surface(key: str, path: str) -> OptionSurface:
 class ProbeResult:
     rc: int
     stdout: bytes
+    stderr: bytes = b""
     error: str = ""
 
 
@@ -435,13 +484,83 @@ def run_probe(
             **kwargs,
         )
     except subprocess.TimeoutExpired:
-        return ProbeResult(-1, b"", "timeout")
+        return ProbeResult(-1, b"", b"", "timeout")
     except Exception as exc:  # noqa: BLE001
-        return ProbeResult(-1, b"", f"spawn-error: {exc}")
-    return ProbeResult(proc.returncode, proc.stdout)
+        return ProbeResult(-1, b"", b"", f"spawn-error: {exc}")
+    return ProbeResult(proc.returncode, proc.stdout, proc.stderr)
 
 
-def compare_probe(ref: ProbeResult, got: ProbeResult) -> tuple[bool, dict]:
+def run_error_probe(
+    path: str, args: list[str], cwd: Path, repeats: int = ERROR_REPEATS
+) -> dict:
+    runs = [run_probe(path, args, cwd) for _ in range(repeats)]
+    rcs = [run.rc for run in runs]
+    errors = [run.error for run in runs if run.error]
+    return {
+        "rc": rcs[0],
+        "rcs": rcs,
+        "error": errors[0] if errors else "",
+        "stable": not errors and len(set(rcs)) == 1,
+        "stdout_empty": all(len(run.stdout) == 0 for run in runs),
+        "stderr_nonempty": all(len(run.stderr) > 0 for run in runs),
+        "stdout_bytes": max(len(run.stdout) for run in runs),
+        "stderr_bytes": max(len(run.stderr) for run in runs),
+    }
+
+
+def error_hygiene(cases: dict[str, dict], probes: list[tuple]) -> dict:
+    error_cases = [case for case in cases.values() if case["rc"] != 0]
+    return {
+        "usage_rc_2": all(
+            cases[name]["rc"] == 2 for name, kind, _ in probes if kind == "usage"
+        ),
+        "stable": all(case["stable"] for case in cases.values()),
+        "stdout_clean": all(case["stdout_empty"] for case in error_cases),
+        "stderr_diagnostic": all(case["stderr_nonempty"] for case in error_cases),
+    }
+
+
+def evaluate_error_case(blood: dict, candidate: dict, kind: str) -> dict:
+    reasons = []
+    if blood["rc"] != candidate["rc"]:
+        reasons.append(f"rc {blood['rc']} vs {candidate['rc']}")
+    if kind == "usage":
+        if blood["rc"] != 2:
+            reasons.append(f"blood usage rc {blood['rc']} != 2")
+        if candidate["rc"] != 2:
+            reasons.append(f"candidate usage rc {candidate['rc']} != 2")
+    if not blood["stable"] or not candidate["stable"]:
+        reasons.append("rc unstable")
+    if blood["rc"] != 0 and not blood["stdout_empty"]:
+        reasons.append("blood stdout not empty")
+    if candidate["rc"] != 0 and not candidate["stdout_empty"]:
+        reasons.append("candidate stdout not empty")
+    if blood["rc"] != 0 and not blood["stderr_nonempty"]:
+        reasons.append("blood stderr empty")
+    if candidate["rc"] != 0 and not candidate["stderr_nonempty"]:
+        reasons.append("candidate stderr empty")
+    if blood["error"] or candidate["error"]:
+        reasons.append(blood["error"] or candidate["error"])
+    return {
+        "pass": not reasons,
+        "reasons": reasons,
+        "blood": blood,
+        "candidate": candidate,
+    }
+
+
+def first_diff(a: bytes, b: bytes) -> int:
+    limit = min(len(a), len(b))
+    return next((i for i in range(limit) if a[i] != b[i]), limit)
+
+
+def comparable_stdout(data: bytes, presentation: bool) -> bytes:
+    return ANSI_BYTES_RE.sub(b"", data) if presentation else data
+
+
+def compare_probe(
+    ref: ProbeResult, got: ProbeResult, presentation: bool = False
+) -> tuple[bool, dict]:
     if ref.error or got.error:
         return False, {
             "reason": ref.error or got.error,
@@ -450,22 +569,20 @@ def compare_probe(ref: ProbeResult, got: ProbeResult) -> tuple[bool, dict]:
             "bytes_blood": len(ref.stdout),
             "bytes_equivalent": len(got.stdout),
         }
-    same_out = ref.stdout == got.stdout
+    ref_out = comparable_stdout(ref.stdout, presentation)
+    got_out = comparable_stdout(got.stdout, presentation)
+    same_out = ref_out == got_out
     same_rc = ref.rc == got.rc
     if same_out and same_rc:
         return True, {}
-    limit = min(len(ref.stdout), len(got.stdout))
-    first_diff = next(
-        (i for i in range(limit) if ref.stdout[i] != got.stdout[i]), limit
-    )
     reason = "rc-diff" if same_out else "stdout-diff"
     return False, {
         "reason": reason,
         "rc_blood": ref.rc,
         "rc_equivalent": got.rc,
-        "bytes_blood": len(ref.stdout),
-        "bytes_equivalent": len(got.stdout),
-        "first_diff": first_diff,
+        "bytes_blood": len(ref_out),
+        "bytes_equivalent": len(got_out),
+        "first_diff": first_diff(ref_out, got_out),
     }
 
 
@@ -592,6 +709,13 @@ def evaluate_suite(
         name, argv, stdin = probe_parts(probe)
         refs[name] = run_probe(blood.path, argv, corpus_dir, stdin)
 
+    error_probes = ERROR_PROBES[suite]
+    blood_errors = {
+        name: run_error_probe(blood.path, argv, corpus_dir)
+        for name, _kind, argv in error_probes
+    }
+    blood_error_hygiene = error_hygiene(blood_errors, error_probes)
+
     suite_hidden: set[str] = set()
     candidates = []
     for key, tool in tools.items():
@@ -620,19 +744,64 @@ def evaluate_suite(
         jaccard = raw_shared / union if union else 0.0
 
         passed = 0
+        raw_passed = 0
         failed: list[dict] = []
+        cosmetic_diffs: list[dict] = []
         for probe in probes:
             name, argv, stdin = probe_parts(probe)
-            ok, detail = compare_probe(
-                refs[name], run_probe(tool.path, argv, corpus_dir, stdin)
+            ref = refs[name]
+            got = run_probe(tool.path, argv, corpus_dir, stdin)
+            presentation = name in PRESENTATION_PROBES.get(suite, set())
+            ok, detail = compare_probe(ref, got, presentation=presentation)
+            raw_ok = (
+                not ref.error
+                and not got.error
+                and ref.stdout == got.stdout
+                and ref.rc == got.rc
             )
+            if raw_ok:
+                raw_passed += 1
             if ok:
                 passed += 1
+                if presentation and not raw_ok:
+                    cosmetic_diffs.append(
+                        {
+                            "probe": name,
+                            "reason": "ansi-styling",
+                            "raw_bytes_blood": len(ref.stdout),
+                            "raw_bytes_equivalent": len(got.stdout),
+                            "first_diff": first_diff(ref.stdout, got.stdout),
+                        }
+                    )
             else:
                 failed.append({"probe": name, **detail})
+
+        candidate_errors: dict[str, dict] = {}
+        error_cases = []
+        for name, kind, argv in error_probes:
+            blood_obs = blood_errors[name]
+            candidate_obs = run_error_probe(tool.path, argv, corpus_dir)
+            candidate_errors[name] = candidate_obs
+            result = evaluate_error_case(blood_obs, candidate_obs, kind)
+            error_cases.append(
+                {
+                    "probe": name,
+                    "kind": kind,
+                    "pass": result["pass"],
+                    "reasons": result["reasons"],
+                    "blood_rc": blood_obs["rc"],
+                    "candidate_rc": candidate_obs["rc"],
+                    "blood": blood_obs,
+                    "candidate": candidate_obs,
+                }
+            )
+        errors_matched = sum(1 for case in error_cases if case["pass"])
+        candidate_error_hygiene = error_hygiene(candidate_errors, error_probes)
+        errors_ok = errors_matched == len(error_probes)
+
         full_options = not missing and not conflicts
         byte_exact = passed == len(probes)
-        strict = full_options and byte_exact
+        strict = full_options and byte_exact and errors_ok
         candidates.append(
             {
                 "key": key,
@@ -654,9 +823,19 @@ def evaluate_suite(
                     "passed": passed,
                     "total": len(probes),
                     "failed": failed,
+                    "raw_passed": raw_passed,
+                    "raw_exact": raw_passed == len(probes),
+                    "cosmetic_diffs": cosmetic_diffs,
+                },
+                "errors": {
+                    "matched": errors_matched,
+                    "total": len(error_probes),
+                    "hygiene": candidate_error_hygiene,
+                    "cases": error_cases,
                 },
                 "full_options": full_options,
                 "byte_exact": byte_exact,
+                "errors_ok": errors_ok,
                 "strict_drop_in": strict,
             }
         )
@@ -666,6 +845,8 @@ def evaluate_suite(
             -c["options"]["jaccard"],
             -c["options"]["coverage"],
             -c["bytes"]["passed"],
+            -c["bytes"]["raw_passed"],
+            -c["errors"]["matched"],
             c["label"],
         )
     )
@@ -684,6 +865,11 @@ def evaluate_suite(
                 "name": probe_parts(probe)[0],
                 "argv": probe_parts(probe)[1],
                 **(
+                    {"presentation": True}
+                    if probe_parts(probe)[0] in PRESENTATION_PROBES.get(suite, set())
+                    else {}
+                ),
+                **(
                     {"stdin": probe_parts(probe)[2].decode("utf-8", "replace")}
                     if probe_parts(probe)[2] is not None
                     else {}
@@ -691,6 +877,12 @@ def evaluate_suite(
             }
             for probe in probes
         ],
+        "error_probes": [
+            {"name": name, "kind": kind, "argv": argv}
+            for name, kind, argv in error_probes
+        ],
+        "blood_errors": blood_errors,
+        "blood_error_hygiene": blood_error_hygiene,
         "candidates": candidates,
     }
 
@@ -816,6 +1008,8 @@ def badge(fit: str, strict: bool, style: Style) -> str:
         return style.paint(C_GOLD, "◐ byte gap")
     if fit == "option-gap":
         return style.paint(C_GOLD, "▲ opt gap")
+    if fit == "error-gap":
+        return style.paint(C_GOLD, "◐ err gap")
     return style.paint(C_ROSE, "✕ diverges")
 
 
@@ -825,12 +1019,16 @@ def fit_kind(candidate: dict) -> str:
     full_opts = (
         not candidate["options"]["missing"] and not candidate["options"]["conflicts"]
     )
+    errors_ok = candidate["errors"]["matched"] == candidate["errors"]["total"]
+    if full_opts and candidate["byte_exact"] and not errors_ok:
+        return "error-gap"
     if full_opts and not candidate["byte_exact"]:
         return "byte-gap"
     if (
         not full_opts
         and candidate["byte_exact"]
         and not candidate["options"]["conflicts"]
+        and errors_ok
     ):
         return "option-gap"
     return "diverges"
@@ -874,14 +1072,44 @@ def add_labeled(
         out.append(box_line(head + part, width, style, border_color))
 
 
-TABLE_WIDTHS = [2, 20, 8, 18, 9, 5, 10]
+TABLE_WIDTHS = [2, 19, 7, 16, 9, 6, 6, 10]
 
 
 def table_row(cells: list[str], aligns: list[str]) -> str:
-    return "  ".join(
+    return " ".join(
         pad(cell, width, align)
         for cell, width, align in zip(cells, TABLE_WIDTHS, aligns)
     )
+
+
+def error_summary_text(panel: dict, candidate: dict) -> str:
+    errors = candidate["errors"]
+    matched = errors["matched"]
+    total = errors["total"]
+    failed = [case for case in errors["cases"] if not case["pass"]]
+    parts = [f"{matched}/{total} error cases match"]
+    for case in failed:
+        if case["blood_rc"] != case["candidate_rc"]:
+            parts.append(
+                f"{case['probe']}: rc {case['blood_rc']} vs {case['candidate_rc']}"
+            )
+        else:
+            parts.append(f"{case['probe']}: {', '.join(case['reasons'])}")
+    for label, hygiene in (
+        (panel["blood"]["label"], panel["blood_error_hygiene"]),
+        (candidate["label"], errors["hygiene"]),
+    ):
+        if not hygiene["stable"]:
+            parts.append(f"{label} rc unstable")
+        if not hygiene["stdout_clean"]:
+            parts.append(f"{label} stdout polluted")
+        if not hygiene["stderr_diagnostic"]:
+            parts.append(f"{label} stderr silent")
+    if not any("unstable" in p or "polluted" in p or "silent" in p for p in parts):
+        parts.append(f"stable ×{ERROR_REPEATS}, stdout clean, stderr diagnostic")
+    if not failed:
+        parts.insert(1, "usage rc 2")
+    return "  ·  ".join(parts)
 
 
 def title_identity(blood: dict) -> str:
@@ -906,21 +1134,32 @@ def render_suite(panel: dict, style: Style, width: int) -> list[str]:
     lines.append("")
     lines.append(box_top(width, style, title, C_PURPLE))
     sub = (
-        style.paint(C_GREY, f"{len(panel['probes'])} probes")
+        style.paint(C_GREY, f"{len(panel['probes'])} byte")
+        + style.paint(C_GREY, "  ·  ")
+        + style.paint(C_GREY, f"{len(panel['error_probes'])} error")
         + style.paint(C_GREY, "  ·  ")
         + style.paint(C_GREY, f"{len(panel['candidates'])} equivalents")
         + style.paint(C_GREY, "  ·  ")
-        + style.paint(C_GREY, f"{blood['options']} documented blood flags")
+        + style.paint(C_GREY, f"{blood['options']} documented flags")
     )
     hidden_blood = blood.get("accepted_undocumented", [])
     if hidden_blood:
-        sub += style.paint(C_GREY, f"  ·  +{len(hidden_blood)} accepted undocumented")
+        sub += style.paint(C_GREY, f"  ·  +{len(hidden_blood)} hidden")
     lines.append(box_line(sub, width, style, C_PURPLE))
     lines.append(box_line("", width, style, C_PURPLE))
 
-    aligns = ["left", "left", "left", "left", "left", "left", "left"]
+    aligns = ["left", "left", "left", "left", "left", "left", "left", "left"]
     header = table_row(
-        ["#", "equivalent", "options", "congruence", "conflicts", "bytes", "fit"],
+        [
+            "#",
+            "equivalent",
+            "options",
+            "congruence",
+            "conflicts",
+            "bytes",
+            "errors",
+            "fit",
+        ],
         aligns,
     )
     lines.append(box_line(style.paint(BOLD + C_GREY, header), width, style, C_PURPLE))
@@ -936,6 +1175,7 @@ def render_suite(panel: dict, style: Style, width: int) -> list[str]:
     for idx, cand in enumerate(panel["candidates"], start=1):
         opts = cand["options"]
         byt = cand["bytes"]
+        errs = cand["errors"]
         kind = fit_kind(cand)
         is_top = idx == 1
         name_style = BOLD + (C_CYAN if is_top else C_WHITE)
@@ -951,19 +1191,33 @@ def render_suite(panel: dict, style: Style, width: int) -> list[str]:
         else:
             cov_color = C_ROSE
         coverage_cell = (
-            bar(cov, 9, style) + " " + style.paint(cov_color, f"{cov * 100:5.1f}%")
+            bar(cov, 8, style) + " " + style.paint(cov_color, f"{cov * 100:5.1f}%")
         )
         conflicts = (
             style.paint(BOLD + C_RED, str(len(opts["conflicts"])))
             if opts["conflicts"]
             else style.paint(C_GREY, "0")
         )
+        cosmetic = cand["bytes"].get("cosmetic_diffs") or []
+        bytes_suffix = "*" if cosmetic else ""
         if byt["passed"] == byt["total"]:
-            bytes_cell = style.paint(C_MINT, f"{byt['passed']}/{byt['total']}")
+            bytes_cell = style.paint(
+                C_MINT, f"{byt['passed']}/{byt['total']}{bytes_suffix}"
+            )
         elif byt["passed"] >= byt["total"] / 2:
-            bytes_cell = style.paint(C_GOLD, f"{byt['passed']}/{byt['total']}")
+            bytes_cell = style.paint(
+                C_GOLD, f"{byt['passed']}/{byt['total']}{bytes_suffix}"
+            )
         else:
-            bytes_cell = style.paint(C_ROSE, f"{byt['passed']}/{byt['total']}")
+            bytes_cell = style.paint(
+                C_ROSE, f"{byt['passed']}/{byt['total']}{bytes_suffix}"
+            )
+        if errs["matched"] == errs["total"]:
+            errors_cell = style.paint(C_MINT, f"{errs['matched']}/{errs['total']}")
+        elif errs["matched"] >= errs["total"] / 2:
+            errors_cell = style.paint(C_GOLD, f"{errs['matched']}/{errs['total']}")
+        else:
+            errors_cell = style.paint(C_ROSE, f"{errs['matched']}/{errs['total']}")
         row = table_row(
             [
                 style.paint(C_GREY, str(idx)),
@@ -972,6 +1226,7 @@ def render_suite(panel: dict, style: Style, width: int) -> list[str]:
                 coverage_cell,
                 conflicts,
                 bytes_cell,
+                errors_cell,
                 badge(kind, cand["strict_drop_in"], style),
             ],
             aligns,
@@ -1008,6 +1263,13 @@ def render_suite(panel: dict, style: Style, width: int) -> list[str]:
             lines,
             "bytes",
             f"{byt['passed']}/{byt['total']} identical-argv probes byte-identical  ·  stdout + exit code",
+            width,
+            style,
+        )
+        add_labeled(
+            lines,
+            "errors",
+            error_summary_text(panel, top),
             width,
             style,
         )
@@ -1051,6 +1313,13 @@ def render_suite(panel: dict, style: Style, width: int) -> list[str]:
             width,
             style,
         )
+        add_labeled(
+            lines,
+            "errors",
+            error_summary_text(panel, top),
+            width,
+            style,
+        )
         if byt["failed"]:
             add_labeled(
                 lines,
@@ -1073,6 +1342,13 @@ def render_suite(panel: dict, style: Style, width: int) -> list[str]:
                 for c in opts["conflicts"]
             ]
             add_labeled(lines, "conflicts", "; ".join(parts), width, style)
+    cosmetic = byt.get("cosmetic_diffs") or []
+    if cosmetic:
+        parts = [
+            f"{d['probe']}: {d['reason']} ({d['raw_bytes_blood']} vs {d['raw_bytes_equivalent']} raw bytes; text identical)"
+            for d in cosmetic
+        ]
+        add_labeled(lines, "cosmetic", "; ".join(parts), width, style)
     lines.append(box_bottom(width, style, C_PURPLE))
     return lines
 
@@ -1113,7 +1389,8 @@ def render_report(payload: dict, style: Style, verbose: bool = False) -> str:
             others.append(
                 f"{suite['blood']['label']} for {top['label']} "
                 f"({top['options']['coverage'] * 100:.0f}% flags, "
-                f"{top['bytes']['passed']}/{top['bytes']['total']} bytes)"
+                f"{top['bytes']['passed']}/{top['bytes']['total']} bytes, "
+                f"{top['errors']['matched']}/{top['errors']['total']} errors)"
             )
     lines.append(style.paint(C_GREY, "▌ ") + style.paint(BOLD + C_WHITE, "HEADLINE"))
     if strict:
@@ -1172,6 +1449,19 @@ def render_report(payload: dict, style: Style, verbose: bool = False) -> str:
                         "failed probes: "
                         + ", ".join(item["probe"] for item in cand["bytes"]["failed"])
                     )
+                for cosmetic in cand["bytes"].get("cosmetic_diffs", []):
+                    bits.append(
+                        f"cosmetic: {cosmetic['probe']} {cosmetic['reason']} "
+                        f"({cosmetic['raw_bytes_blood']} vs {cosmetic['raw_bytes_equivalent']} raw bytes)"
+                    )
+                errs = cand["errors"]
+                bits.append(f"errors: {errs['matched']}/{errs['total']}")
+                for case in errs["cases"]:
+                    if not case["pass"]:
+                        bits.append(
+                            f"  {case['probe']} ({case['kind']}): "
+                            + "; ".join(case["reasons"])
+                        )
                 if bits:
                     lines.append(
                         f"  {style.paint(C_CYAN, b['label'] + ' vs ' + cand['label'])}"
@@ -1183,25 +1473,28 @@ def render_report(payload: dict, style: Style, verbose: bool = False) -> str:
     lines.append(style.paint(C_GREY, "▌ ") + style.paint(BOLD + C_WHITE, "LEGEND"))
     legend = [
         ("options", "shared tokens / equivalent's documented options"),
-        ("hidden", "accepted by the Blood tool though absent from its --help (probed)"),
+        ("hidden", "accepted though absent from the Blood tool's --help (probed)"),
         ("congruence", "accepted under the same spelling, minus colliding short flags"),
-        (
-            "conflicts",
-            "shared short flag bound to different long options in the two tools",
-        ),
+        ("conflicts", "shared short flag bound to different long options"),
         (
             "bytes",
-            "deterministic corpus probes with identical argv; stdout bytes + exit code",
+            "deterministic corpus probes, identical argv; stdout bytes + exit code (ANSI stripped for presentation probes)",
         ),
         (
-            "probes",
-            "cwd = .bench-corpus; see --json for every argv and stdout diff summary",
+            "cosmetic",
+            "raw ANSI styling differs on a presentation probe; '*' marks such rows; not counted",
         ),
+        (
+            "errors",
+            "bad-usage/error cases: rc parity, usage rc 2, stable x3, stdout empty, stderr non-empty",
+        ),
+        ("probes", "cwd = .bench-corpus; --json includes every argv and diff summary"),
     ]
     for key, text in legend:
-        lines.append(
-            "  " + pad(style.paint(C_CYAN, key), 12) + style.paint(C_GREY, text)
-        )
+        parts = wrap_words(text, max(20, width - 4 - 14))
+        for i, part in enumerate(parts):
+            prefix = "  " + pad(style.paint(C_CYAN, key), 12) if i == 0 else " " * 14
+            lines.append(prefix + style.paint(C_GREY, part))
     lines.append("")
     return "\n".join(lines)
 
