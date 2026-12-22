@@ -86,6 +86,8 @@ Generated deterministically by `bench.py` (`CORPUS_VERSION` bumps rebuild it):
 
 ## Development
 
+Regenerate the compatibility audit screenshot [`assets/compat.png`](assets/compat.png) with `./compat_screenshot.py` (requires `rex`, Firefox, and ImageMagick).
+
 Pre-commit hooks (`.pre-commit-config.yaml`) run flake8, ruff, shellcheck, and formatting checks. Install once with `pip install pre-commit && pre-commit install`.
 
 ## License
